@@ -1,0 +1,33 @@
+variável,secção,descrição,no ficheiro .pkl
+SEM_EMPREGO_REGISTADO,4.2,1 se DAYS_EMPLOYED tinha o código 365243 (sobretudo pensionistas),True
+IDADE_ANOS,4.2,"Idade em anos: −DAYS_BIRTH / 365,25",True
+ANOS_EMPREGO,4.2,"Anos no emprego atual: −DAYS_EMPLOYED / 365,25",True
+RACIO_CREDITO_RENDIMENTO,4.2,AMT_CREDIT / AMT_INCOME_TOTAL,True
+RACIO_ANUIDADE_RENDIMENTO,4.2,AMT_ANNUITY / AMT_INCOME_TOTAL (peso da prestação no rendimento),True
+FLAG_OWN_CAR_NUM,5.3,"FLAG_OWN_CAR codificada: Y = 1, N = 0",True
+FLAG_OWN_REALTY_NUM,5.3,"FLAG_OWN_REALTY codificada: Y = 1, N = 0",True
+CONTRATO_REVOLVING,5.3,1 se NAME_CONTRACT_TYPE = Revolving loans,True
+GENERO_M,5.3,1 se CODE_GENDER = M,True
+EDUCACAO_NIVEL,5.3,NAME_EDUCATION_TYPE ordinal: 0 (Lower secondary) a 4 (Academic degree),True
+N_CREDITOS_ANTERIORES,8,N.º de créditos no bureau (0 se não tem historial externo),True
+N_CREDITOS_ATIVOS,8,N.º de créditos ativos no bureau,True
+DIVIDA_TOTAL_BUREAU,8,Soma da dívida atual no bureau,True
+MAX_DIAS_ATRASO_BUREAU,8,Maior atraso atual (dias) num crédito do bureau,True
+TEM_HISTORIAL,8,1 se o cliente tem pelo menos uma linha no bureau (historial externo),True
+N_PRESTACOES_HC,8.3,N.º de prestações de créditos anteriores na Home Credit,True
+PCT_PRESTACOES_ATRASO,8.3,% de prestações pagas depois do prazo ou não pagas,True
+PCT_PAGO_MENOS,8.3,% de prestações pagas abaixo do valor devido,True
+DIAS_ATRASO_MEDIO,8.3,Dias de atraso médios por prestação,True
+N_MESES_POS,8.3,N.º de meses registados em créditos POS/cash,True
+PCT_MESES_ATRASO_POS,8.3,% de meses POS/cash com atraso (SK_DPD > 0),True
+MAX_DIAS_ATRASO_POS,8.3,Maior atraso (dias) em créditos POS/cash,True
+UTIL_MEDIA_CARTAO,8.3,Utilização média do limite do cartão (saldo / limite),True
+TEM_HISTORIAL_INTERNO,8.3,"1 se tem prestações, meses POS/cash ou cartão na Home Credit",True
+TEM_CARTAO_HC,8.3,1 se teve cartão de crédito na Home Credit,True
+GRUPO_HISTORIAL,8.3,Historial externo × interno: 4 grupos,True
+N_PEDIDOS_ANTERIORES,8.4,N.º de pedidos anteriores na Home Credit (0 se não tem),True
+N_PEDIDOS_RECUSADOS,8.4,N.º de pedidos anteriores recusados (0 se não tem),True
+PCT_PEDIDOS_RECUSADOS,8.4,% dos pedidos anteriores que foram recusados (em falta se não tem pedidos),True
+TEM_PEDIDOS_ANTERIORES,8.4,1 se tem pelo menos um pedido anterior na Home Credit,True
+EXT_SOURCE_1_EM_FALTA,12,1 se EXT_SOURCE_1 estava em falta,True
+EXT_SOURCE_3_EM_FALTA,12,1 se EXT_SOURCE_3 estava em falta,True

@@ -1,0 +1,481 @@
+{
+ "dimensao": {
+  "clientes": 307511,
+  "colunas_originais": 122,
+  "numericas": 104,
+  "categoricas": 16,
+  "colunas_finais": 111
+ },
+ "metadados_tabelas": {
+  "application_train.csv": {
+   "linhas": 307511,
+   "colunas": 122,
+   "clientes distintos": 307511,
+   "% clientes da tabela principal": 100.0,
+   "chave": "SK_ID_CURR",
+   "granularidade": "1 linha por cliente (pedido de crédito)",
+   "uso": "Tabela principal, com TARGET"
+  },
+  "bureau.csv": {
+   "linhas": 1716428,
+   "colunas": 17,
+   "clientes distintos": 305811,
+   "% clientes da tabela principal": 85.6851,
+   "chave": "SK_ID_BUREAU → SK_ID_CURR",
+   "granularidade": "1 linha por crédito noutra instituição",
+   "uso": "Historial externo"
+  },
+  "installments_payments.csv": {
+   "linhas": 13605401,
+   "colunas": 8,
+   "clientes distintos": 339587,
+   "% clientes da tabela principal": 94.8399,
+   "chave": "SK_ID_PREV → SK_ID_CURR",
+   "granularidade": "1 linha por prestação",
+   "uso": "Historial interno: pagamentos"
+  },
+  "POS_CASH_balance.csv": {
+   "linhas": 10001358,
+   "colunas": 8,
+   "clientes distintos": 337252,
+   "% clientes da tabela principal": 94.1248,
+   "chave": "SK_ID_PREV → SK_ID_CURR",
+   "granularidade": "1 linha por mês de cada crédito",
+   "uso": "Historial interno: atrasos"
+  },
+  "credit_card_balance.csv": {
+   "linhas": 3840312,
+   "colunas": 23,
+   "clientes distintos": 103558,
+   "% clientes da tabela principal": 28.2608,
+   "chave": "SK_ID_PREV → SK_ID_CURR",
+   "granularidade": "1 linha por mês de cada cartão",
+   "uso": "Historial interno: cartão"
+  },
+  "previous_application.csv": {
+   "linhas": 1670214,
+   "colunas": 37,
+   "clientes distintos": 338857,
+   "% clientes da tabela principal": 94.6493,
+   "chave": "SK_ID_PREV → SK_ID_CURR",
+   "granularidade": "1 linha por pedido anterior na Home Credit",
+   "uso": "Historial interno: pedidos aprovados e recusados"
+  },
+  "bureau_balance.csv": {
+   "linhas": 27299925,
+   "colunas": 3,
+   "clientes distintos": null,
+   "% clientes da tabela principal": null,
+   "chave": "SK_ID_BUREAU",
+   "granularidade": "1 linha por mês de cada crédito do bureau",
+   "uso": "Não usada (ver acima)"
+  },
+  "HomeCredit_columns_description.csv": {
+   "linhas": 219,
+   "colunas": 5,
+   "clientes distintos": null,
+   "% clientes da tabela principal": null,
+   "chave": "Table + Row",
+   "granularidade": "1 linha por coluna descrita",
+   "uso": "Dicionário de dados"
+  }
+ },
+ "target": {
+  "pagou": 282686,
+  "incumpriu": 24825,
+  "pct_incumprimento": 8.0729
+ },
+ "falta": {
+  "colunas_com_falta": 67,
+  "colunas_mais_40": 49,
+  "colunas_predio": 47,
+  "faixas": {
+   "0%": 55,
+   "até 10%": 10,
+   "10–40%": 8,
+   "mais de 40%": 49
+  },
+  "top10": {
+   "COMMONAREA_AVG": 69.8723,
+   "COMMONAREA_MODE": 69.8723,
+   "COMMONAREA_MEDI": 69.8723,
+   "NONLIVINGAPARTMENTS_MEDI": 69.433,
+   "NONLIVINGAPARTMENTS_MODE": 69.433,
+   "NONLIVINGAPARTMENTS_AVG": 69.433,
+   "FONDKAPREMONT_MODE": 68.3862,
+   "LIVINGAPARTMENTS_AVG": 68.355,
+   "LIVINGAPARTMENTS_MEDI": 68.355,
+   "LIVINGAPARTMENTS_MODE": 68.355
+  },
+  "informativa": {
+   "EXT_SOURCE_1": {
+    "% em falta": 56.3811,
+    "incumprimento c/ valor (%)": 7.4955,
+    "incumprimento s/ valor (%)": 8.5195
+   },
+   "EXT_SOURCE_3": {
+    "% em falta": 19.8253,
+    "incumprimento c/ valor (%)": 7.7665,
+    "incumprimento s/ valor (%)": 9.3119
+   },
+   "OWN_CAR_AGE": {
+    "% em falta": 65.9908,
+    "incumprimento c/ valor (%)": 7.2441,
+    "incumprimento s/ valor (%)": 8.5
+   },
+   "OCCUPATION_TYPE": {
+    "% em falta": 31.3455,
+    "incumprimento c/ valor (%)": 8.7851,
+    "incumprimento s/ valor (%)": 6.5131
+   }
+  }
+ },
+ "anomalos": {
+  "days_employed_365243": 55374,
+  "pct": 18.0072,
+  "incumprimento_com_codigo": 5.3996,
+  "incumprimento_sem_codigo": 8.66
+ },
+ "correlacoes_top": {
+  "EXT_SOURCE_3": -0.1789,
+  "EXT_SOURCE_2": -0.1605,
+  "EXT_SOURCE_1": -0.1553,
+  "IDADE_ANOS": -0.0782,
+  "ANOS_EMPREGO": -0.075,
+  "SEM_EMPREGO_REGISTADO": -0.046,
+  "DAYS_ID_PUBLISH": 0.0515,
+  "DAYS_LAST_PHONE_CHANGE": 0.0552,
+  "REGION_RATING_CLIENT": 0.0589,
+  "REGION_RATING_CLIENT_W_CITY": 0.0609,
+  "DAYS_EMPLOYED": 0.075,
+  "DAYS_BIRTH": 0.0782
+ },
+ "educacao": {
+  "Lower secondary": {
+   "incumprimento (%)": 10.9277,
+   "n.º": 3816
+  },
+  "Secondary / secondary special": {
+   "incumprimento (%)": 8.9399,
+   "n.º": 218391
+  },
+  "Incomplete higher": {
+   "incumprimento (%)": 8.485,
+   "n.º": 10277
+  },
+  "Higher education": {
+   "incumprimento (%)": 5.3551,
+   "n.º": 74863
+  },
+  "Academic degree": {
+   "incumprimento (%)": 1.8293,
+   "n.º": 164
+  }
+ },
+ "rendimento": {
+  "Maternity leave": {
+   "incumprimento (%)": 40.0,
+   "n.º": 5
+  },
+  "Unemployed": {
+   "incumprimento (%)": 36.3636,
+   "n.º": 22
+  },
+  "Working": {
+   "incumprimento (%)": 9.5885,
+   "n.º": 158774
+  },
+  "Commercial associate": {
+   "incumprimento (%)": 7.4843,
+   "n.º": 71617
+  },
+  "State servant": {
+   "incumprimento (%)": 5.755,
+   "n.º": 21703
+  },
+  "Pensioner": {
+   "incumprimento (%)": 5.3864,
+   "n.º": 55362
+  },
+  "Businessman": {
+   "incumprimento (%)": 0.0,
+   "n.º": 10
+  },
+  "Student": {
+   "incumprimento (%)": 0.0,
+   "n.º": 18
+  }
+ },
+ "faixa_etaria": {
+  "20–30": 11.4438,
+  "30–40": 9.5897,
+  "40–50": 7.6429,
+  "50–60": 6.1196,
+  "60–70": 4.9198
+ },
+ "nivel_ext_source_2": {
+  "muito baixo": 15.214,
+  "baixo": 9.1607,
+  "médio": 7.0392,
+  "alto": 5.3652,
+  "muito alto": 3.587
+ },
+ "pares_redundantes": {
+  "AMT_CREDIT × AMT_GOODS_PRICE": 0.987,
+  "CNT_CHILDREN × CNT_FAM_MEMBERS": 0.8792,
+  "REGION_RATING_CLIENT × REGION_RATING_CLIENT_W_CITY": 0.9508
+ },
+ "grupos_historial": {
+  "sem_historial": 44020,
+  "pct_sem_historial": 14.3149,
+  "incumprimento": {
+   "0": 10.1249,
+   "1": 7.7301
+  }
+ },
+ "falta_por_grupo": {
+  "EXT_SOURCE_1": {
+   "sem historial (% em falta)": 60.7951,
+   "com historial (% em falta)": 55.6436
+  },
+  "EXT_SOURCE_2": {
+   "sem historial (% em falta)": 0.318,
+   "com historial (% em falta)": 0.1974
+  },
+  "EXT_SOURCE_3": {
+   "sem historial (% em falta)": 96.9468,
+   "com historial (% em falta)": 6.941
+  },
+  "AMT_REQ_CREDIT_BUREAU_YEAR": {
+   "sem historial (% em falta)": 94.3185,
+   "com historial (% em falta)": 0.0
+  },
+  "OCCUPATION_TYPE": {
+   "sem historial (% em falta)": 32.2353,
+   "com historial (% em falta)": 31.1969
+  },
+  "ANOS_EMPREGO": {
+   "sem historial (% em falta)": 18.9914,
+   "com historial (% em falta)": 17.8427
+  }
+ },
+ "historial_bureau": {
+  "n_creditos": {
+   "1–2": 8.2028,
+   "3–5": 7.4008,
+   "6–10": 7.4562,
+   "mais de 10": 8.1823
+  },
+  "atraso_atual": {
+   "não": 7.6234,
+   "sim": 15.8964
+  }
+ },
+ "interno": {
+  "pct_com_historial_interno": 95.048,
+  "pct_com_cartao": 27.9782,
+  "pct_sem_bureau_com_interno": 94.8342,
+  "prestacoes_atraso_todos": {
+   "0%": 6.793,
+   "0–5%": 6.9926,
+   "5–15%": 9.1484,
+   "15–30%": 10.5292,
+   "mais de 30%": 13.3943
+  },
+  "prestacoes_atraso_sem_historial": {
+   "0%": 8.6952,
+   "0–5%": 7.6768,
+   "5–15%": 10.7883,
+   "15–30%": 14.1288,
+   "mais de 30%": 18.1589
+  },
+  "utilizacao_cartao": {
+   "<10%": 5.4411,
+   "10–50%": 7.5957,
+   "50–90%": 12.2375,
+   "mais de 90%": 19.2935
+  },
+  "correlacoes": {
+   "PCT_PRESTACOES_ATRASO": 0.0706,
+   "PCT_PAGO_MENOS": 0.064,
+   "DIAS_ATRASO_MEDIO": 0.0089,
+   "PCT_MESES_ATRASO_POS": 0.0306,
+   "UTIL_MEDIA_CARTAO": 0.1356
+  }
+ },
+ "grupos4": {
+  "externo + interno": {
+   "n_clientes": 250537,
+   "incumprimento_pct": 7.8436,
+   "ext_source_3_em_falta_pct": 6.7559,
+   "% dos clientes": 81.4725
+  },
+  "nenhum historial": {
+   "n_clientes": 2274,
+   "incumprimento_pct": 7.2999,
+   "ext_source_3_em_falta_pct": 93.9754,
+   "% dos clientes": 0.7395
+  },
+  "só externo (bureau)": {
+   "n_clientes": 12954,
+   "incumprimento_pct": 5.535,
+   "ext_source_3_em_falta_pct": 10.5218,
+   "% dos clientes": 4.2125
+  },
+  "só interno (Home Credit)": {
+   "n_clientes": 41746,
+   "incumprimento_pct": 10.2788,
+   "ext_source_3_em_falta_pct": 97.1087,
+   "% dos clientes": 13.5754
+  }
+ },
+ "pedidos": {
+  "estado_pct": {
+   "Approved": 62.0747,
+   "Canceled": 18.9388,
+   "Refused": 17.4036,
+   "Unused offer": 1.5828
+  },
+  "pct_com_pedidos": 94.6493,
+  "pct_sem_bureau_com_pedidos": 94.3889,
+  "pct_com_recusa": 32.6148,
+  "nenhum_historial_com_pedidos": 74,
+  "nenhum_historial_total": 2274,
+  "recusas_todos": {
+   "0": 6.9845,
+   "1": 8.8344,
+   "2": 10.2379,
+   "3 ou mais": 12.614
+  },
+  "recusas_sem_historial": {
+   "0": 8.9132,
+   "1": 11.5657,
+   "2": 13.4725,
+   "3 ou mais": 16.8815
+  },
+  "correlacoes": {
+   "N_PEDIDOS_ANTERIORES": 0.0235,
+   "N_PEDIDOS_RECUSADOS": 0.0648,
+   "PCT_PEDIDOS_RECUSADOS": 0.0777
+  }
+ },
+ "comparacao": {
+  "N.º de clientes": {
+   "Todos": 307511.0,
+   "Com historial externo": 263491.0,
+   "Sem historial externo": 44020.0,
+   "Pagou (TARGET=0)": 282686.0,
+   "Incumpriu (TARGET=1)": 24825.0
+  },
+  "Incumprimento (%)": {
+   "Todos": 8.0729,
+   "Com historial externo": 7.7301,
+   "Sem historial externo": 10.1249,
+   "Pagou (TARGET=0)": 0.0,
+   "Incumpriu (TARGET=1)": 100.0
+  },
+  "Idade média (anos)": {
+   "Todos": 43.9069,
+   "Com historial externo": 44.0728,
+   "Sem historial externo": 42.914,
+   "Pagou (TARGET=0)": 44.1839,
+   "Incumpriu (TARGET=1)": 40.7524
+  },
+  "Anos de emprego (mediana)": {
+   "Todos": 4.512,
+   "Com historial externo": 4.668,
+   "Sem historial externo": 3.5838,
+   "Pagou (TARGET=0)": 4.6297,
+   "Incumpriu (TARGET=1)": 3.3676
+  },
+  "Rendimento (mediana)": {
+   "Todos": 147150.0,
+   "Com historial externo": 157500.0,
+   "Sem historial externo": 135000.0,
+   "Pagou (TARGET=0)": 148500.0,
+   "Incumpriu (TARGET=1)": 135000.0
+  },
+  "Crédito (mediana)": {
+   "Todos": 513531.0,
+   "Com historial externo": 521280.0,
+   "Sem historial externo": 463500.0,
+   "Pagou (TARGET=0)": 517788.0,
+   "Incumpriu (TARGET=1)": 497520.0
+  },
+  "Crédito / rendimento (mediana)": {
+   "Todos": 3.2651,
+   "Com historial externo": 3.2573,
+   "Sem historial externo": 3.3097,
+   "Pagou (TARGET=0)": 3.2667,
+   "Incumpriu (TARGET=1)": 3.2531
+  },
+  "EXT_SOURCE_2 (média)": {
+   "Todos": 0.5144,
+   "Com historial externo": 0.5175,
+   "Sem historial externo": 0.4957,
+   "Pagou (TARGET=0)": 0.5235,
+   "Incumpriu (TARGET=1)": 0.4109
+  },
+  "EXT_SOURCE_3 em falta (%)": {
+   "Todos": 19.8253,
+   "Com historial externo": 6.941,
+   "Sem historial externo": 96.9468,
+   "Pagou (TARGET=0)": 19.5581,
+   "Incumpriu (TARGET=1)": 22.8681
+  },
+  "Ensino superior (%)": {
+   "Todos": 24.3448,
+   "Com historial externo": 25.0388,
+   "Sem historial externo": 20.1908,
+   "Pagou (TARGET=0)": 25.0646,
+   "Incumpriu (TARGET=1)": 16.149
+  },
+  "Sem emprego registado (%)": {
+   "Todos": 18.0072,
+   "Com historial externo": 17.8427,
+   "Sem historial externo": 18.9914,
+   "Pagou (TARGET=0)": 18.5308,
+   "Incumpriu (TARGET=1)": 12.0443
+  },
+  "Créditos anteriores no bureau (média)": {
+   "Todos": 4.7651,
+   "Com historial externo": 5.5612,
+   "Sem historial externo": 0.0,
+   "Pagou (TARGET=0)": 4.7785,
+   "Incumpriu (TARGET=1)": 4.6131
+  },
+  "Com historial interno (%)": {
+   "Todos": 95.048,
+   "Com historial externo": 95.0837,
+   "Sem historial externo": 94.8342,
+   "Pagou (TARGET=0)": 94.9255,
+   "Incumpriu (TARGET=1)": 96.4431
+  },
+  "Prestações pagas em atraso (%, média)": {
+   "Todos": 7.5991,
+   "Com historial externo": 7.6025,
+   "Sem historial externo": 7.5787,
+   "Pagou (TARGET=0)": 7.3538,
+   "Incumpriu (TARGET=1)": 10.3499
+  }
+ },
+ "dropna": {
+  "restantes": 24057,
+  "pct": 7.8231,
+  "sem_historial_restantes": 0,
+  "incumprimento_restante": 7.9062
+ },
+ "limpeza": {
+  "colunas_removidas": 48,
+  "do_predio": 47,
+  "outras": [
+   "OWN_CAR_AGE"
+  ],
+  "duplicadas": 0,
+  "dimensao_final": [
+   307511,
+   111
+  ],
+  "colunas_pkl": 106
+ }
+}

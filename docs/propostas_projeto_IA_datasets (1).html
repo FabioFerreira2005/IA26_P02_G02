@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propostas de Projeto | Inteligência Artificial</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#637089;--line:#e3e8f1;--blue:#315efb;--teal:#087f8c;--green:#147a52;--amber:#a45b08;--shadow:0 12px 32px rgba(25,40,75,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#101d3a,#2448a8 65%,#087f8c);color:#fff;padding:56px 22px 48px}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:800;opacity:.8}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:12px 0}header p{max-width:760px;color:#e0e8ff;font-size:17px;margin:14px 0 0}
+main{padding:30px 0 60px}.intro{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin-bottom:24px}
+.panel,.proposal,.dataset,.note{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.panel{padding:22px}.panel h2,.proposal h2{margin:0 0 8px;font-size:21px}.muted{color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pill{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:#edf2ff;color:#2949b5}
+.requirements{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.req{padding:12px;border-radius:12px;background:#f6f8fc;border:1px solid var(--line)}.req b{display:block;font-size:13px}.req span{font-size:12px;color:var(--muted)}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:34px 0 14px}.section-title h2{margin:0;font-size:25px}.section-title p{margin:0;color:var(--muted);font-size:13px}
+.proposal{padding:24px;margin:16px 0}.proposal.featured{border:2px solid #9eb1ff}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:5px 9px;border-radius:999px;background:#eaf8f1;color:var(--green)}.tag.blue{background:#edf2ff;color:#2949b5}.tag.gold{background:#fff4df;color:var(--amber)}
+.subtitle{font-size:17px;color:#42516b;margin:5px 0 14px}.question{font-size:18px;font-weight:750;margin:14px 0 18px}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.method{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbfcff}.method h3{font-size:14px;margin:0 0 5px}.method p{font-size:13px;color:var(--muted);margin:0}
+.datasets{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}.dataset{padding:16px;box-shadow:none}.dataset h3{font-size:15px;margin:0 0 5px}.dataset p{font-size:13px;color:var(--muted);margin:6px 0}.dataset a{color:var(--blue);font-weight:700;text-decoration:none;font-size:13px}.dataset a:hover{text-decoration:underline}
+.caveat{background:#fff8e9;border-left:4px solid #e5a12a;padding:12px 14px;border-radius:8px;margin-top:14px;font-size:13px}
+.recommend{background:#edf8f3;border-left:4px solid #22976a;padding:14px 16px;border-radius:10px;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:#4b5870;background:#f6f8fc}
+footer{padding:25px 0;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+@media(max-width:760px){.intro{grid-template-columns:1fr}.requirements{grid-template-columns:repeat(2,1fr)}.methods{grid-template-columns:1fr}.datasets{grid-template-columns:1fr}.section-title{display:block}.section-title p{margin-top:5px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Inteligência Artificial · Projeto 02 · 2026/2027</div>
+<h1>Propostas de projeto<br>e seleção de datasets</h1>
+<p>Comparação de três possíveis temas, alinhados com as técnicas de classificação, clustering e regras de associação exigidas no enunciado.</p>
+</div></header>
+<main class="wrap">
+<section class="intro">
+<div class="panel">
+<h2>O que o trabalho tem de demonstrar</h2>
+<p class="muted">O guia do Projeto 02 recomenda datasets relacionados com <b>Housing</b> e <b>Home Credit</b>, e pede a aplicação de três abordagens de Machine Learning. A escolha dos dados deve permitir responder a objetivos de negócio concretos.</p>
+<div class="pills"><span class="pill">1–2 datasets preferencialmente</span><span class="pill">Jupyter Notebook</span><span class="pill">GitHub privado</span></div>
+</div>
+<div class="panel">
+<h2>Requisitos técnicos</h2>
+<div class="requirements">
+<div class="req"><b>EDA</b><span>Análise exploratória e metadados</span></div>
+<div class="req"><b>Classificação</b><span>Decision Tree implementada manualmente</span></div>
+<div class="req"><b>Clustering</b><span>K-Means implementado manualmente</span></div>
+<div class="req"><b>Associação</b><span>Apriori e avaliação das regras</span></div>
+</div>
+</div>
+</section>
+
+<div class="section-title"><h2>Propostas estudadas</h2><p>Temas, perguntas de investigação e datasets candidatos</p></div>
+
+<article class="proposal featured">
+<div class="topline"><span class="tag">Proposta recomendada</span><span class="tag blue">Home Credit</span></div>
+<h2>1. Risco de crédito e comportamento dos clientes</h2>
+<p class="subtitle">Identificar clientes com maior probabilidade de dificuldades de pagamento e descobrir perfis financeiros distintos.</p>
+<div class="question">“Que características estão associadas ao risco de crédito e que perfis de clientes podemos identificar?”</div>
+<div class="methods">
+<div class="method"><h3>Classificação · Decision Tree</h3><p>Prever a variável TARGET (dificuldades de pagamento) com base nas características do cliente e do pedido. Avaliar precision, recall, F1 e matriz de confusão.</p></div>
+<div class="method"><h3>Clustering · K-Means</h3><p>Agrupar clientes por rendimento, idade, montante de crédito, encargos e outros indicadores. Interpretar os clusters após normalização e escolha de K.</p></div>
+<div class="method"><h3>Associação · Apriori</h3><p>Discretizar variáveis em categorias e procurar combinações frequentes associadas a TARGET=1. Avaliar support, confidence e lift.</p></div>
+</div>
+<h3>Datasets candidatos</h3>
+<div class="datasets">
+<div class="dataset">
+<h3>Home Credit Default Risk</h3>
+<p><b>Principal dataset.</b> Inclui dados de pedidos, características dos clientes e informação complementar sobre histórico de crédito e pagamentos. O ficheiro application_train contém a variável TARGET.</p>
+<p><b>Utilização:</b> pode sustentar as três técnicas, começando por application_train.csv; as tabelas adicionais podem enriquecer a análise se houver tempo e capacidade de integração.</p>
+<a href="https://www.kaggle.com/competitions/home-credit-default-risk/data" target="_blank" rel="noopener">Abrir dataset no Kaggle ↗</a>
+</div>
+<div class="dataset">
+<h3>Home Credit — dados complementares</h3>
+<p>Ficheiros como bureau.csv, previous_application.csv, installments_payments.csv, credit_card_balance.csv e bureau_balance.csv permitem aprofundar o histórico financeiro.</p>
+<p><b>Utilização:</b> agregação por cliente e criação de variáveis derivadas. Não é necessário usar todos os ficheiros.</p>
+<a href="https://www.kaggle.com/competitions/home-credit-default-risk/data" target="_blank" rel="noopener">Consultar ficheiros da competição ↗</a>
+</div>
+</div>
+<div class="caveat"><b>Limitação essencial:</b> TARGET identifica dificuldades de pagamento, não aprovação/recusa de um pedido. O dataset não permite reconstruir diretamente todo o ciclo de aprovação até ao incumprimento. Também não é um dataset exclusivamente de crédito à habitação.</div>
+<div class="recommend"><b>Porque é uma boa opção:</b> é o tema mais consistente para um projeto centrado em risco de crédito e tem uma estrutura rica para EDA, classificação, segmentação e associação.</div>
+</article>
+
+<article class="proposal">
+<div class="topline"><span class="tag blue">Aprovação de crédito</span><span class="tag gold">Dataset pequeno</span></div>
+<h2>2. Aprovação de empréstimos e elegibilidade dos requerentes</h2>
+<p class="subtitle">Estudar que características dos requerentes estão associadas à aprovação ou recusa de um pedido.</p>
+<div class="question">“Que fatores distinguem os pedidos aprovados dos pedidos recusados?”</div>
+<div class="methods">
+<div class="method"><h3>Classificação · Decision Tree</h3><p>Prever Loan_Status a partir de rendimento, histórico de crédito, montante, prazo e características do agregado.</p></div>
+<div class="method"><h3>Clustering · K-Means</h3><p>Identificar segmentos de requerentes segundo rendimento, empréstimo solicitado, dependentes e histórico de crédito.</p></div>
+<div class="method"><h3>Associação · Apriori</h3><p>Transformar atributos em categorias e descobrir combinações frequentes associadas a pedidos aprovados ou recusados.</p></div>
+</div>
+<h3>Datasets candidatos</h3>
+<div class="datasets">
+<div class="dataset">
+<h3>Loan Prediction / Loan Eligibility Prediction</h3>
+<p>Dataset popular de elegibilidade de empréstimos, com variáveis como Gender, Married, Dependents, Education, ApplicantIncome, CoapplicantIncome, LoanAmount, Credit_History e Loan_Status.</p>
+<p><b>Utilização:</b> classificação da aprovação. É pequeno, pelo que o clustering e as regras de associação podem ter menor diversidade.</p>
+<a href="https://www.kaggle.com/datasets" target="_blank" rel="noopener">Pesquisar no Kaggle ↗</a>
+</div>
+<div class="dataset">
+<h3>Home Credit Default Risk (complementar)</h3>
+<p>Pode complementar o estudo com uma perspetiva de risco após a concessão do empréstimo, mas os registos não devem ser tratados como a continuação dos mesmos requerentes.</p>
+<a href="https://www.kaggle.com/competitions/home-credit-default-risk/data" target="_blank" rel="noopener">Abrir Home Credit ↗</a>
+</div>
+</div>
+<div class="caveat"><b>Limitação:</b> o dataset de Loan Prediction é frequentemente distribuído em versões pequenas e com proveniência variável. Confirmar a página concreta, licença, número de registos e dicionário de dados antes de o escolher. Não assumir que representa exclusivamente crédito hipotecário.</div>
+</article>
+
+<article class="proposal">
+<div class="topline"><span class="tag blue">Housing</span><span class="tag">Mercado imobiliário</span></div>
+<h2>3. Mercado imobiliário: características e segmentos de habitações</h2>
+<p class="subtitle">Analisar quais as características associadas ao valor das casas e descobrir grupos de imóveis semelhantes.</p>
+<div class="question">“Que características distinguem os imóveis de diferentes escalões de preço?”</div>
+<div class="methods">
+<div class="method"><h3>Classificação · Decision Tree</h3><p>Criar escalões de preço (por exemplo, baixo, médio e elevado) e classificar imóveis com base nas suas características.</p></div>
+<div class="method"><h3>Clustering · K-Means</h3><p>Agrupar imóveis por área, localização, qualidade, número de quartos e outras características numéricas adequadas.</p></div>
+<div class="method"><h3>Associação · Apriori</h3><p>Descobrir combinações de características frequentes, como qualidade elevada, garagem e maior área, em determinados escalões de preço.</p></div>
+</div>
+<h3>Datasets candidatos</h3>
+<div class="datasets">
+<div class="dataset">
+<h3>Ames Housing / House Prices</h3>
+<p>Dados de imóveis residenciais em Ames, Iowa, com características físicas, qualidade, localização e preço de venda. O dataset da competição tem 1.460 registos de treino e 79 variáveis explicativas.</p>
+<p><b>Utilização:</b> classificação por escalões de preço, clustering de imóveis e regras de associação entre características.</p>
+<a href="https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data" target="_blank" rel="noopener">Abrir House Prices no Kaggle ↗</a>
+</div>
+<div class="dataset">
+<h3>Housing — California Housing</h3>
+<p>Dataset de habitação da Califórnia, com variáveis agregadas por zona, como rendimento mediano, idade das casas, população e valor mediano das habitações.</p>
+<p><b>Utilização:</b> segmentação de zonas e classificação por escalões de valor. É agregado por área, não por imóvel individual.</p>
+<a href="https://www.kaggle.com/datasets" target="_blank" rel="noopener">Pesquisar datasets Housing no Kaggle ↗</a>
+</div>
+</div>
+<div class="caveat"><b>Limitação:</b> o House Prices é originalmente um problema de regressão. Para cumprir a classificação, será necessário definir escalões de preço e justificar os limiares. A associação também exige discretização.</div>
+</article>
+
+<article class="proposal">
+<div class="topline"><span class="tag blue">Finanças pessoais</span><span class="tag gold">Alternativa</span></div>
+<h2>4. Comportamento financeiro e previsão de incumprimento</h2>
+<p class="subtitle">Estudar padrões de pagamento, utilização de crédito e fatores associados a empréstimos em incumprimento.</p>
+<div class="question">“Que padrões financeiros caracterizam os empréstimos com incumprimento?”</div>
+<div class="methods">
+<div class="method"><h3>Classificação · Decision Tree</h3><p>Prever incumprimento a partir de características do empréstimo e do histórico de pagamento.</p></div>
+<div class="method"><h3>Clustering · K-Means</h3><p>Segmentar empréstimos ou clientes por montante, taxa, prazo, utilização e comportamento de pagamento.</p></div>
+<div class="method"><h3>Associação · Apriori</h3><p>Encontrar combinações frequentes de condições de crédito e padrões de atraso.</p></div>
+</div>
+<h3>Datasets candidatos</h3>
+<div class="datasets">
+<div class="dataset">
+<h3>Loan Default Prediction</h3>
+<p>Existem várias versões deste tema no Kaggle, com diferentes dimensões e variáveis. Algumas incluem montantes, taxas de juro, prazo, finalidade, rendimento e estado de incumprimento.</p>
+<p><b>Utilização:</b> escolher uma versão com dicionário claro, variável-alvo definida e dados suficientes para as três técnicas.</p>
+<a href="https://www.kaggle.com/datasets?search=loan+default+prediction" target="_blank" rel="noopener">Pesquisar Loan Default no Kaggle ↗</a>
+</div>
+<div class="dataset">
+<h3>Home Credit Default Risk</h3>
+<p>Alternativa com proveniência e estrutura conhecidas, incluindo a variável TARGET e tabelas complementares de histórico financeiro.</p>
+<a href="https://www.kaggle.com/competitions/home-credit-default-risk/data" target="_blank" rel="noopener">Abrir Home Credit ↗</a>
+</div>
+</div>
+<div class="caveat"><b>Limitação:</b> “Loan Default Prediction” não identifica um único dataset. É necessário selecionar uma página concreta e verificar a sua origem, licença, dimensões, qualidade e definição de incumprimento.</div>
+</article>
+
+<section class="panel" style="margin-top:28px">
+<h2>Comparação das propostas</h2>
+<table>
+<thead><tr><th>Proposta</th><th>Classificação</th><th>Clustering</th><th>Apriori</th><th>Principal ressalva</th></tr></thead>
+<tbody>
+<tr><td><b>1. Risco de crédito</b></td><td>Forte</td><td>Forte</td><td>Viável após discretização</td><td>Não prevê aprovação nem é exclusivamente hipotecário</td></tr>
+<tr><td><b>2. Aprovação de empréstimos</b></td><td>Direta</td><td>Limitado pelo tamanho</td><td>Viável, mas pode ser simples</td><td>Dataset pequeno e proveniência a confirmar</td></tr>
+<tr><td><b>3. Mercado imobiliário</b></td><td>Exige criar classes de preço</td><td>Forte</td><td>Viável após discretização</td><td>Dataset de regressão convertido em classificação</td></tr>
+<tr><td><b>4. Incumprimento</b></td><td>Forte</td><td>Forte</td><td>Viável após discretização</td><td>Versões do dataset variam muito</td></tr>
+</tbody>
+</table>
+<div class="recommend"><b>Recomendação final:</b> a proposta 1 — Risco de crédito e comportamento dos clientes — oferece o melhor equilíbrio entre alinhamento com o enunciado, riqueza dos dados e aplicação das três técnicas. A proposta 2 é a mais indicada se a prioridade for estudar explicitamente aprovação e recusa.</div>
+</section>
+
+<section class="panel" style="margin-top:18px">
+<h2>Estrutura de trabalho sugerida</h2>
+<table>
+<tbody>
+<tr><td><b>01_eda.ipynb</b></td><td>Origem dos dados, metadados, qualidade, valores em falta, distribuições e relações entre variáveis.</td></tr>
+<tr><td><b>02_classify.ipynb</b></td><td>Preparação, implementação manual da Decision Tree, hiperparâmetros, avaliação e otimização.</td></tr>
+<tr><td><b>03_clusters.ipynb</b></td><td>Normalização, implementação manual do K-Means, seleção de K e interpretação dos clusters.</td></tr>
+<tr><td><b>04_assoc_rules.ipynb</b></td><td>Discretização, transações, implementação/aplicação de Apriori, suporte, confiança e lift.</td></tr>
+</tbody>
+</table>
+<p class="muted" style="font-size:13px;margin-bottom:0">Nota metodológica: se a variável-alvo for muito desequilibrada, a avaliação da classificação deve dar especial atenção ao recall, precision, F1 e à matriz de confusão, e não apenas à accuracy. Para o clustering, as variáveis devem ser escaladas e os resultados interpretados no contexto do problema.</p>
+</section>
+</main>
+<footer><div class="wrap">Documento de apoio à seleção do tema · Projeto 02 de Inteligência Artificial · 2026/2027<br>Os datasets e as respetivas páginas devem ser novamente verificados antes da entrega da proposta. A adequação final de datasets alternativos deve ser validada com o docente, conforme o enunciado.</div></footer>
+</body></html>

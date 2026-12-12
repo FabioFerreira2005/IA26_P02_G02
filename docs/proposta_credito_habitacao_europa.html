@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta — Risco de crédito à habitação na Europa</title>
+<style>
+:root{--ink:#172033;--muted:#5d687b;--line:#dfe5ee;--paper:#f4f7fb;--blue:#244a78;--blue2:#eaf1f9;--green:#176b55}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,Segoe UI,Arial,sans-serif}
+main{max-width:940px;margin:36px auto;padding:0 20px 48px}
+.hero{background:linear-gradient(135deg,#17395f,#2c5b85);color:white;border-radius:18px;padding:38px 40px;margin-bottom:22px}
+.kicker{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#c8d9ed;font-weight:700}
+h1{font-size:32px;line-height:1.18;margin:12px 0 12px;max-width:760px}
+.hero p{margin:0;color:#e4edf7;max-width:760px}
+section,.dataset,.method{background:white;border:1px solid var(--line);border-radius:14px;padding:24px;margin:16px 0}
+h2{font-size:20px;margin:0 0 12px;color:#1c3554}
+h3{font-size:17px;margin:0 0 7px}
+p{margin:7px 0 12px}.muted{color:var(--muted)}.tag{display:inline-block;background:var(--blue2);color:var(--blue);font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;margin:0 5px 7px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dataset{margin:0;padding:20px}.dataset.primary{border-top:4px solid var(--green)}.dataset.secondary{border-top:4px solid var(--blue)}
+ul{padding-left:21px;margin:8px 0}li{margin:5px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}th{background:#f4f7fb;color:#30445f}
+.note{background:#fff8e9;border-left:4px solid #d49a32;padding:13px 15px;border-radius:7px;color:#57451f;margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.step{background:#f5f8fc;border-radius:10px;padding:14px}.step b{display:block;color:#234c78;margin-bottom:5px}
+a{color:#1d5e99;text-decoration:none}a:hover{text-decoration:underline}.sources{font-size:13px}.footer{font-size:12px;color:var(--muted);text-align:center;margin-top:22px}
+@media(max-width:700px){.hero{padding:27px 23px}h1{font-size:26px}.grid,.steps{grid-template-columns:1fr}section{padding:19px}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<div class="kicker">Proposta de Projeto · Inteligência Artificial</div>
+<h1>Análise e segmentação do risco de incumprimento no crédito à habitação na Europa</h1>
+<p>Estudo dos fatores associados ao incumprimento de empréstimos hipotecários e identificação de perfis de risco, recorrendo a dados europeus ao nível do empréstimo e do agregado familiar.</p>
+</header>
+
+<section>
+<h2>1. Enquadramento do problema</h2>
+<p>O crédito à habitação representa um compromisso financeiro de longo prazo para as famílias e uma exposição relevante para as instituições financeiras. A capacidade de cumprir os pagamentos pode depender de fatores relacionados com o empréstimo, o imóvel, o rendimento e a situação profissional do mutuário.</p>
+<p>O projeto pretende analisar que características estão associadas ao incumprimento de créditos hipotecários e identificar grupos de empréstimos e agregados familiares com diferentes níveis de vulnerabilidade financeira.</p>
+</section>
+
+<section>
+<h2>2. Objetivo principal</h2>
+<p>Aplicar técnicas de Machine Learning para caracterizar e analisar o risco de incumprimento no crédito à habitação europeu, identificando os fatores mais relevantes e padrões entre empréstimos e famílias endividadas.</p>
+</section>
+
+<section>
+<h2>3. Fontes de dados propostas</h2>
+<div class="grid">
+<article class="dataset primary">
+<span class="tag">Dataset principal</span>
+<h3>European DataWarehouse (EDW)</h3>
+<p class="muted">Dados granulares de empréstimos hipotecários residenciais europeus.</p>
+<ul>
+<li>Características do empréstimo: montante, prazo, saldo, taxa de juro e tipo de taxa.</li>
+<li>Características do mutuário: rendimento e situação profissional.</li>
+<li>Características do imóvel/garantia: valor e tipo de propriedade.</li>
+<li>Desempenho: estado do empréstimo e informação sobre atrasos/incumprimento.</li>
+<li>Inclui observações de vários países europeus, entre os quais Portugal.</li>
+</ul>
+<p><b>Utilização:</b> fonte principal para classificação do risco de incumprimento, clustering de empréstimos e descoberta de padrões.</p>
+<p class="sources"><a href="https://www.eurodw.eu/" target="_blank" rel="noopener">European DataWarehouse</a> · <a href="https://academic.oup.com/jfec/article/21/2/569/6313398" target="_blank" rel="noopener">Estudo: Forecasting Loan Default in Europe with Machine Learning</a></p>
+</article>
+<article class="dataset secondary">
+<span class="tag">Dataset complementar</span>
+<h3>ECB — Household Finance and Consumption Survey (HFCS)</h3>
+<p class="muted">Microdados europeus sobre finanças, património, habitação e consumo dos agregados familiares.</p>
+<ul>
+<li>Habitação própria, ativos imobiliários e financiamento associado.</li>
+<li>Rendimento, emprego e características demográficas.</li>
+<li>Endividamento, restrições de crédito e situação financeira do agregado.</li>
+<li>Possibilidade de comparar perfis de famílias entre países e ondas do inquérito.</li>
+</ul>
+<p><b>Utilização:</b> complementar a análise dos empréstimos com uma perspetiva sobre a vulnerabilidade financeira dos agregados familiares e apoiar a segmentação de perfis.</p>
+<p class="sources"><a href="https://www.ecb.europa.eu/stats/ecb_surveys/hfcs/html/index.en.html" target="_blank" rel="noopener">ECB — HFCS e acesso aos microdados</a></p>
+</article>
+</div>
+<div class="note"><b>Nota sobre a complementaridade:</b> o EDW contém dados ao nível do empréstimo e informação de desempenho; o HFCS observa o agregado familiar e a sua situação financeira. São fontes com unidades de análise e objetivos diferentes. A proposta é analisá-las de forma complementar, não concatenar os registos nem assumir que existe uma chave para os relacionar. O HFCS não substitui o EDW na previsão direta do incumprimento de um empréstimo.</div>
+</section>
+
+<section>
+<h2>4. Diversidade de atributos e preparação dos dados</h2>
+<p>As fontes permitem trabalhar com variáveis quantitativas e qualitativas. A seleção final das colunas dependerá da versão dos dados e da cobertura efetiva de cada variável.</p>
+<table>
+<thead><tr><th>Tipo</th><th>Exemplos de atributos a procurar</th><th>Tratamento possível</th></tr></thead>
+<tbody>
+<tr><td><b>Nominais</b></td><td>Situação profissional, tipo de imóvel, tipo de taxa, método de pagamento, país</td><td>One-Hot Encoding</td></tr>
+<tr><td><b>Ordinais</b></td><td>Escalões de rendimento ou categorias ordenadas de situação financeira, quando existam</td><td>Ordinal Encoding</td></tr>
+<tr><td><b>Numéricos</b></td><td>Rendimento, montante, prazo, LTV, DTI, taxa de juro e saldo em dívida</td><td>Tratamento de valores em falta, normalização e/ou discretização</td></tr>
+<tr><td><b>Alvo</b></td><td>Estado de desempenho ou incumprimento do empréstimo, se disponível e definido de forma consistente</td><td>Codificação binária ou multiclasse</td></tr>
+</tbody>
+</table>
+<p class="muted">A disponibilidade de cada atributo deve ser confirmada nos ficheiros e respetivos dicionários. No EDW, a cobertura de algumas variáveis pode ser irregular entre países, períodos e operações.</p>
+</section>
+
+<section>
+<h2>5. Técnicas de Machine Learning</h2>
+<div class="steps">
+<div class="step"><b>Classificação</b>Implementar uma Árvore de Decisão para classificar o estado do empréstimo ou estimar o risco de incumprimento, utilizando uma definição de alvo temporalmente coerente.</div>
+<div class="step"><b>Clustering</b>Implementar K-Means para agrupar empréstimos por características financeiras e contratuais, interpretando os perfis de risco encontrados.</div>
+<div class="step"><b>Regras de associação</b>Aplicar Apriori a atributos categóricos e variáveis numéricas discretizadas para descobrir combinações frequentes associadas a determinados perfis de empréstimo.</div>
+</div>
+<p class="muted">A análise HFCS poderá ser usada como complemento exploratório/segmentação de agregados familiares, caso o acesso e as variáveis disponíveis sejam adequados.</p>
+</section>
+
+<section>
+<h2>6. Resultados esperados</h2>
+<ul>
+<li>Identificação das características dos empréstimos mais associadas ao incumprimento.</li>
+<li>Segmentação de empréstimos em perfis com diferentes características e níveis de risco.</li>
+<li>Descoberta de combinações frequentes de fatores financeiros e contratuais.</li>
+<li>Caracterização complementar de agregados familiares endividados e potencialmente vulneráveis.</li>
+<li>Comparação e interpretação dos resultados no contexto do crédito à habitação europeu.</li>
+</ul>
+</section>
+
+<section>
+<h2>7. Aspetos a validar antes da seleção definitiva</h2>
+<ul>
+<li>Condições de acesso e possibilidade de obter uma amostra utilizável do EDW.</li>
+<li>Existência de uma variável de incumprimento claramente definida e observada no período adequado.</li>
+<li>Percentagem de valores em falta e cobertura das variáveis nominais e numéricas.</li>
+<li>Dimensão dos ficheiros e viabilidade de processamento em Jupyter Notebook.</li>
+<li>Condições de acesso aos microdados HFCS; a disponibilização é sujeita a pedido e aprovação do ECB.</li>
+</ul>
+</section>
+
+<section class="sources">
+<h2>Referências de enquadramento</h2>
+<ul>
+<li><a href="https://academic.oup.com/jfec/article/21/2/569/6313398" target="_blank" rel="noopener">Forecasting Loan Default in Europe with Machine Learning</a> — estudo com empréstimos residenciais europeus e variáveis numéricas e categóricas.</li>
+<li><a href="https://www.ecb.europa.eu/pub/pdf/scpops/ecb.op220~47edfcc84d.en.pdf" target="_blank" rel="noopener">ECB Occasional Paper No. 220</a> — análise de padrões de concessão e incumprimento de empréstimos imobiliários residenciais.</li>
+<li><a href="https://www.ecb.europa.eu/stats/ecb_surveys/hfcs/html/index.en.html" target="_blank" rel="noopener">ECB Household Finance and Consumption Survey</a> — descrição, conteúdo e condições de acesso aos microdados.</li>
+</ul>
+</section>
+<div class="footer">Proposta preliminar — a seleção final dos dados depende da verificação de acesso, estrutura, qualidade e adequação ao enunciado.</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta de Projeto — Análise do Risco de Crédito</title>
+<style>
+:root{--ink:#18243a;--muted:#64718a;--line:#e4e9f1;--blue:#315efb;--teal:#087f8c;--bg:#f4f6fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#14213d,#294db0 68%,#087f8c);color:#fff;padding:58px 24px}
+.wrap{max-width:900px;margin:auto;padding:0 22px}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;opacity:.8}
+h1{font-size:clamp(31px,5vw,46px);line-height:1.12;margin:13px 0}header p{max-width:740px;color:#e5ebff;font-size:18px;margin:0}
+main{padding:30px 0 55px}.sheet{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;margin:17px 0;box-shadow:0 10px 28px #17294a0b}
+h2{font-size:21px;margin:0 0 10px}h3{font-size:16px;margin:0 0 5px}.muted{color:var(--muted)}
+.kicker{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.08em;text-transform:uppercase}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.source{border:1px solid var(--line);border-radius:13px;padding:17px;background:#fbfcff}
+.source p{font-size:14px;color:var(--muted);margin:7px 0}.source a{font-size:13px;font-weight:700;color:var(--blue);text-decoration:none}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.method{background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:15px}.method p{font-size:13px;color:var(--muted);margin:5px 0 0}
+.callout{background:#eff4ff;border-left:4px solid var(--blue);padding:14px 16px;border-radius:8px;font-size:14px}
+ul{padding-left:21px;margin:8px 0}li{margin:4px 0}
+footer{padding:22px 0;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+@media(max-width:680px){.cols,.methods{grid-template-columns:1fr}.sheet{padding:20px}.wrap{padding:0 16px}}
+</style></head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Projeto 02 · Inteligência Artificial · 2026/2027</div>
+<h1>Análise e segmentação<br>do risco de crédito na Europa</h1>
+<p>Uma abordagem comparativa com técnicas de Machine Learning, utilizando dois conjuntos de dados de contextos europeus distintos.</p>
+</div></header>
+<main class="wrap">
+<section class="sheet">
+<div class="kicker">Enquadramento</div>
+<h2>Problema a estudar</h2>
+<p>As instituições financeiras necessitam de avaliar o risco associado à concessão de crédito e compreender as características dos clientes que podem estar relacionadas com dificuldades de pagamento.</p>
+<p>Este projeto propõe analisar dados de crédito de duas fontes europeias, procurando identificar fatores associados ao risco, descobrir perfis de clientes e encontrar padrões frequentes nas características dos empréstimos.</p>
+</section>
+
+<section class="sheet">
+<div class="kicker">Objetivo</div>
+<h2>Objetivo geral</h2>
+<p>Aplicar técnicas de Machine Learning para analisar e segmentar o risco de crédito, identificando características relevantes dos requerentes e dos empréstimos e comparando os padrões observados em dois conjuntos de dados europeus.</p>
+<h3>Objetivos específicos</h3>
+<ul>
+<li>Explorar e preparar os dados, identificando as principais características financeiras e demográficas.</li>
+<li>Desenvolver modelos de classificação para analisar categorias de risco ou resultados de crédito.</li>
+<li>Identificar grupos de clientes com características semelhantes através de clustering.</li>
+<li>Descobrir combinações frequentes de características através de regras de associação.</li>
+<li>Comparar e discutir os resultados, considerando as diferenças entre as fontes de dados.</li>
+</ul>
+</section>
+
+<section class="sheet">
+<div class="kicker">Fontes de dados propostas</div>
+<h2>Dois datasets europeus</h2>
+<div class="cols">
+<div class="source">
+<h3>Bondora P2P Lending</h3>
+<p><b>Origem:</b> plataforma europeia de empréstimos P2P, com dados associados a mercados como Estónia, Finlândia e Espanha.</p>
+<p><b>Dimensão da versão Kaggle identificada:</b> 266.482 registos e 46 colunas/variáveis, segundo a versão descrita na documentação consultada. O total pode variar consoante a versão e o pré-processamento.</p>
+<p>Inclui características dos mutuários, informação financeira, condições dos empréstimos e informação sobre o respetivo resultado.</p>
+<a href="https://www.kaggle.com/datasets/marcobeyer/bondora-p2p-loans" target="_blank" rel="noopener">Consultar dataset no Kaggle ↗</a>
+</div>
+<div class="source">
+<h3>Statlog German Credit</h3>
+<p><b>Origem:</b> Alemanha. Dataset histórico com 1.000 registos, 20 variáveis explicativas (atributos) e uma variável de classe — 21 colunas no ficheiro original <i>german.data</i>.</p>
+<p>Inclui duração e montante do crédito, histórico financeiro, situação profissional e classificação de risco bom/mau.</p>
+<a href="https://archive.ics.uci.edu/dataset/144/statloggermancreditdata" target="_blank" rel="noopener">Consultar dataset na UCI ↗</a>
+</div>
+</div>
+<p class="muted" style="font-size:13px;margin:12px 0 0"><b>Nota sobre “colunas”:</b> no German Credit, a UCI contabiliza 20 features e a classe-alvo é adicional. No Bondora, as 46 colunas correspondem ao snapshot Kaggle identificado; confirmar o cabeçalho do CSV efetivamente descarregado antes da análise.</p>
+</section>
+
+<section class="sheet">
+<div class="kicker">Metodologia</div>
+<h2>Técnicas de Machine Learning</h2>
+<div class="methods">
+<div class="method"><h3>Classificação</h3><p>Implementação de uma Decision Tree para analisar e prever a categoria de risco ou o resultado do crédito, de acordo com a variável-alvo disponível em cada dataset.</p></div>
+<div class="method"><h3>Clustering</h3><p>Implementação de K-Means para identificar grupos de requerentes ou mutuários com perfis financeiros semelhantes.</p></div>
+<div class="method"><h3>Regras de associação</h3><p>Aplicação do algoritmo Apriori para descobrir combinações frequentes de características associadas a diferentes perfis ou categorias de risco.</p></div>
+</div>
+</section>
+
+<section class="sheet">
+<div class="kicker">Abordagem comparativa</div>
+<h2>Como serão utilizados os dois datasets?</h2>
+<p>Os dois conjuntos de dados serão analisados separadamente, aplicando uma metodologia semelhante a cada um. Posteriormente, os resultados serão comparados, procurando identificar semelhanças e diferenças nos padrões observados.</p>
+<div class="callout"><b>Nota metodológica:</b> não se pretende juntar diretamente todos os registos numa única tabela, uma vez que os datasets representam populações, períodos e definições de risco diferentes. A comparação será feita respeitando essas diferenças.</div>
+</section>
+
+<section class="sheet">
+<div class="kicker">Resultados esperados</div>
+<h2>Contributo esperado do projeto</h2>
+<ul>
+<li>Identificação de características associadas ao risco de crédito.</li>
+<li>Segmentação de mutuários/requerentes em grupos com perfis distintos.</li>
+<li>Descoberta de padrões frequentes entre características financeiras e categorias de risco.</li>
+<li>Análise comparativa dos resultados obtidos em duas fontes de dados europeias.</li>
+</ul>
+<p class="muted">A análise permitirá discutir o potencial e as limitações das técnicas utilizadas, bem como a influência da origem e das características dos dados nos resultados dos modelos.</p>
+</section>
+</main>
+<footer><div class="wrap">Proposta preliminar para apreciação do docente · Projeto 02 de Inteligência Artificial · 2026/2027<br>Os datasets e as variáveis finais serão confirmados após análise dos ficheiros e validação da adequação metodológica.</div></footer>
+</body></html>
