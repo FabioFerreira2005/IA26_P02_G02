@@ -1,0 +1,9 @@
+{
+  "clientes_metade_a": 153755,
+  "clientes_metade_b": 153756,
+  "regras_metade_a": 412,
+  "regras_metade_b": 434,
+  "regras_comuns": 397,
+  "jaccard": 0.8841870824053452,
+  "correlacao_lift": 0.9865286804627
+}
