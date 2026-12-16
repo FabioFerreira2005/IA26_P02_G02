@@ -1,0 +1,18 @@
+{
+  "clientes_analisados": 307511,
+  "taxa_incumprimento_global": 0.08072881945686496,
+  "clientes_sem_historial_externo": 44020,
+  "taxa_incumprimento_sem_historial": 0.10124943207632894,
+  "clientes_com_historial_externo": 263491,
+  "taxa_incumprimento_com_historial": 0.07730055296006315,
+  "parametros": {
+    "suporte_minimo": 0.01,
+    "confianca_minima": 0.1,
+    "lift_minimo": 1.3,
+    "tamanho_maximo": 4
+  },
+  "regras_todos": 337,
+  "regras_sem_historial": 401,
+  "regras_com_historial": 260,
+  "regras_na_metade_a": 326
+}

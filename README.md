@@ -7,14 +7,16 @@ Repositório do 2.º Trabalho Prático da unidade curricular de Inteligência Ar
 **Pergunta:** conseguimos avaliar bem o risco de clientes sem historial de crédito, ou os modelos só funcionam para quem já tem historial? E o historial interno na Home Credit compensa essa falta?
 
 ## Notebooks
+
 | Notebook | Conteúdo |
 |---|---|
 | `01_eda.ipynb` | Análise exploratória, qualidade dos dados, grupos com/sem historial (externo e interno) |
 | `02_classify.ipynb` | Árvore de decisão implementada de raiz |
 | `03_clusters.ipynb` | K-Means implementado de raiz |
-| `04_assoc_rules.ipynb` | Apriori |
+| `04_assoc_rules.ipynb` | Apriori implementado de raiz, descoberta de regras de associação e comparação de perfis de incumprimento com/sem historial externo |
 
 ## Dados (colocar em `data/`)
+
 Fonte: https://www.kaggle.com/competitions/home-credit-default-risk/data
 
 1. Iniciar sessão no Kaggle.
@@ -30,9 +32,46 @@ Fonte: https://www.kaggle.com/competitions/home-credit-default-risk/data
 Os dados não vão para o GitHub (estão no `.gitignore`): as regras da competição não permitem redistribuí-los.
 
 ## Resultados
-A pasta `resultados/` tem os números-chave da EDA (`eda_resultados.json`), as figuras e o dicionário das variáveis criadas pelo grupo.
+
+A pasta `resultados/` contém os resultados exportados pelos notebooks,
+organizados em subpastas independentes:
+
+- `resultados/01_eda/` — números-chave da EDA, figuras, dicionário
+  de colunas e variáveis criadas pelo grupo.
+- `resultados/04_assoc_rules/` — regras de associação, análise de
+  sensibilidade dos parâmetros, frequência dos itens, comparação
+  de perfis, análise de consistência, figuras e síntese dos resultados.
+
+Cada notebook é responsável por gerar e exportar os seus próprios resultados.
 
 ## Instalação
+
+Recomenda-se a utilização de um ambiente virtual Python.
+
+Criar o ambiente virtual:
+
+```bash
+python -m venv .venv
 ```
-pip install -r requirements.txt
+
+Ativar o ambiente virtual (Windows):
+
+```powershell
+.\.venv\Scripts\Activate.ps1
 ```
+
+Instalar as dependências:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Execução
+
+1. Descarregar os datasets e colocá-los na pasta `data/`.
+2. Executar o notebook `01_eda.ipynb` para preparar os dados.
+3. Executar os restantes notebooks utilizando o ficheiro
+   `data/application_eda.pkl`.
+
+Os notebooks de classificação, clustering e regras de associação
+são independentes entre si, dependendo apenas dos dados preparados pela EDA.
