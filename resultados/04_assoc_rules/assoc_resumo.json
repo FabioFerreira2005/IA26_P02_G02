@@ -11,8 +11,12 @@
     "lift_minimo": 1.3,
     "tamanho_maximo": 4
   },
-  "regras_todos": 337,
-  "regras_sem_historial": 401,
-  "regras_com_historial": 260,
-  "regras_na_metade_a": 326
+  "melhoria_minima_lift_redundancia": 0.05,
+  "regras_todos_antes_filtro": 337,
+  "regras_sem_historial_antes_filtro": 401,
+  "regras_com_historial_antes_filtro": 260,
+  "regras_todos": 87,
+  "regras_sem_historial": 121,
+  "regras_com_historial": 75,
+  "regras_na_metade_a": 85
 }

@@ -1,0 +1,3 @@
+﻿Grupo,Regras,Com comportamento interno (%),Com score externo (%),"Só comportamento interno, sem scores",Maior lift com comportamento interno,Maior lift com score externo
+Sem historial externo,121,15.702479338842975,29.75206611570248,16,2.0535502058170816,2.2483660764172746
+Com historial externo,75,10.666666666666668,50.66666666666667,6,1.8816966450546726,2.774613242342555
