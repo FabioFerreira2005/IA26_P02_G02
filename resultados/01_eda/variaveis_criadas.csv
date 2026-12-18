@@ -29,5 +29,17 @@ N_PEDIDOS_ANTERIORES,8.4,N.º de pedidos anteriores na Home Credit (0 se não te
 N_PEDIDOS_RECUSADOS,8.4,N.º de pedidos anteriores recusados (0 se não tem),True
 PCT_PEDIDOS_RECUSADOS,8.4,% dos pedidos anteriores que foram recusados (em falta se não tem pedidos),True
 TEM_PEDIDOS_ANTERIORES,8.4,1 se tem pelo menos um pedido anterior na Home Credit,True
+PCT_PRESTACOES_ATRASO_12M,8.5,% de prestações em atraso entre as que venciam nos últimos 12 meses,True
+MAX_DIAS_ATRASO_PREST,8.5,Maior atraso (dias) de sempre numa prestação na Home Credit,True
+PCT_VALOR_EM_FALTA,8.5,% do valor devido em prestações que ficou por pagar,True
+RACIO_CONCEDIDO_PEDIDO,8.5,"Valor concedido / valor pedido, média dos pedidos aprovados",True
+ANOS_DESDE_ULTIMA_RECUSA,8.5,Anos desde o último pedido recusado (em falta se nunca foi recusado),True
+N_RECUSAS_12M,8.5,N.º de pedidos recusados nos últimos 12 meses,True
+PRAZO_MEDIO_APROVADOS,8.5,N.º médio de prestações dos créditos anteriores aprovados,True
+PCT_JURO_ALTO,8.5,% dos créditos anteriores aprovados no escalão de juro alto,True
+PCT_PEDIDOS_CASH,8.5,% dos pedidos anteriores que eram crédito em dinheiro,True
+UTIL_CARTAO_6M,8.5,Utilização média do limite do cartão nos últimos 6 meses,True
+LEVANTAMENTOS_ATM_MEDIO,8.5,Valor médio mensal levantado em dinheiro com o cartão,True
+PCT_MESES_ATRASO_POS_12M,8.5,% de meses com atraso em créditos POS/cash nos últimos 12 meses,True
 EXT_SOURCE_1_EM_FALTA,12,1 se EXT_SOURCE_1 estava em falta,True
 EXT_SOURCE_3_EM_FALTA,12,1 se EXT_SOURCE_3 estava em falta,True

@@ -1,0 +1,216 @@
+{
+  "clientes": {
+    "treino": 184506,
+    "validação": 61502,
+    "teste": 61503
+  },
+  "colunas_por_conjunto": {
+    "0 · Sem scores": 124,
+    "A · Pedido": 129,
+    "B · + Bureau": 134,
+    "C · + Interno": 160
+  },
+  "ganhos_auc": {
+    "Modelo final (GB otimizado) · Com historial externo": {
+      "Ganho dos scores (0 → A)": 0.05749159318671426,
+      "Ganho do bureau (A → B)": 0.0022390354281272007,
+      "Ganho do interno (B → C)": 0.015884415940070173
+    },
+    "Modelo final (GB otimizado) · Sem historial externo": {
+      "Ganho dos scores (0 → A)": 0.03321800790101903,
+      "Ganho do bureau (A → B)": 0.00213730038069726,
+      "Ganho do interno (B → C)": 0.027391031224385576
+    },
+    "A nossa árvore · Com historial externo": {
+      "Ganho dos scores (0 → A)": 0.06410528109157954,
+      "Ganho do bureau (A → B)": 0.0,
+      "Ganho do interno (B → C)": -0.00047176338003984686
+    },
+    "A nossa árvore · Sem historial externo": {
+      "Ganho dos scores (0 → A)": 0.02426585526126357,
+      "Ganho do bureau (A → B)": 0.0,
+      "Ganho do interno (B → C)": 0.005067099658278784
+    }
+  },
+  "nenhum_historial": [
+    {
+      "Modelo": "Modelo final (GB otimizado)",
+      "Conjunto": "0 · Sem scores",
+      "Grupo": "Nenhum historial (nem interno)",
+      "Clientes": 427,
+      "Incumpridores": 37,
+      "ROC-AUC": 0.7196119196119196,
+      "IC 95% inf.": 0.6451736646604938,
+      "IC 95% sup.": 0.7917147379423664,
+      "PR-AUC": 0.22649424641742907
+    },
+    {
+      "Modelo": "Modelo final (GB otimizado)",
+      "Conjunto": "A · Pedido",
+      "Grupo": "Nenhum historial (nem interno)",
+      "Clientes": 427,
+      "Incumpridores": 37,
+      "ROC-AUC": 0.8036729036729037,
+      "IC 95% inf.": 0.7149347255734045,
+      "IC 95% sup.": 0.8743414645973493,
+      "PR-AUC": 0.36121195978325793
+    },
+    {
+      "Modelo": "Modelo final (GB otimizado)",
+      "Conjunto": "B · + Bureau",
+      "Grupo": "Nenhum historial (nem interno)",
+      "Clientes": 427,
+      "Incumpridores": 37,
+      "ROC-AUC": 0.7984060984060984,
+      "IC 95% inf.": 0.7049275539480759,
+      "IC 95% sup.": 0.865969598460221,
+      "PR-AUC": 0.33970532116720137
+    },
+    {
+      "Modelo": "Modelo final (GB otimizado)",
+      "Conjunto": "C · + Interno",
+      "Grupo": "Nenhum historial (nem interno)",
+      "Clientes": 427,
+      "Incumpridores": 37,
+      "ROC-AUC": 0.823007623007623,
+      "IC 95% inf.": 0.7438945051628193,
+      "IC 95% sup.": 0.887850667122819,
+      "PR-AUC": 0.3889567778254175
+    },
+    {
+      "Modelo": "A nossa árvore",
+      "Conjunto": "0 · Sem scores",
+      "Grupo": "Nenhum historial (nem interno)",
+      "Clientes": 427,
+      "Incumpridores": 37,
+      "ROC-AUC": 0.7111573111573112,
+      "IC 95% inf.": 0.6336115160349854,
+      "IC 95% sup.": 0.7871432265658154,
+      "PR-AUC": 0.17172211501828688
+    },
+    {
+      "Modelo": "A nossa árvore",
+      "Conjunto": "A · Pedido",
+      "Grupo": "Nenhum historial (nem interno)",
+      "Clientes": 427,
+      "Incumpridores": 37,
+      "ROC-AUC": 0.7337491337491338,
+      "IC 95% inf.": 0.6146668662082904,
+      "IC 95% sup.": 0.8298937174669605,
+      "PR-AUC": 0.2738362819402584
+    },
+    {
+      "Modelo": "A nossa árvore",
+      "Conjunto": "B · + Bureau",
+      "Grupo": "Nenhum historial (nem interno)",
+      "Clientes": 427,
+      "Incumpridores": 37,
+      "ROC-AUC": 0.7337491337491338,
+      "IC 95% inf.": 0.6146668662082904,
+      "IC 95% sup.": 0.8298937174669605,
+      "PR-AUC": 0.2738362819402584
+    },
+    {
+      "Modelo": "A nossa árvore",
+      "Conjunto": "C · + Interno",
+      "Grupo": "Nenhum historial (nem interno)",
+      "Clientes": 427,
+      "Incumpridores": 37,
+      "ROC-AUC": 0.7218295218295219,
+      "IC 95% inf.": 0.6102266716592115,
+      "IC 95% sup.": 0.8152163982385501,
+      "PR-AUC": 0.24944840711033484
+    }
+  ],
+  "hiperparametros_grelha": {
+    "max_depth": 8,
+    "min_samples_leaf": 800,
+    "min_samples_split": 1600,
+    "criterion": "gini"
+  },
+  "hiperparametros_finais": {
+    "max_depth": 8,
+    "criterion": "gini",
+    "min_samples_leaf": 2460,
+    "min_samples_split": 4920
+  },
+  "limiares": {
+    "Referência (classe maioritária)": 0.08072908198107379,
+    "Regressão logística": 0.6791698650549945,
+    "SVM linear": 0.30700964941476916,
+    "Árvore do scikit-learn": 0.6719272361699408,
+    "A nossa árvore": 0.6684037524958976,
+    "Random Forest": 0.5551044762517445,
+    "Gradient boosting": 0.6382996875096032,
+    "Modelo final (GB otimizado)": 0.650162615218285
+  },
+  "tempos_treino_s": {
+    "A nossa árvore": 5.468952131000151,
+    "Referência (classe maioritária)": 0.01055569100003595,
+    "Regressão logística": 3.0907141899999715,
+    "SVM linear": 43.72260662999997,
+    "Árvore do scikit-learn": 3.620662994999975,
+    "Random Forest": 23.465046927999992,
+    "Gradient boosting": 28.91991616700011,
+    "Modelo final (GB otimizado)": 34.64463439500014
+  },
+  "limiar_arvore": 0.6684037524958976,
+  "nos_arvore": 101,
+  "tempo_grelha_s": 182.7,
+  "pct_previsoes_iguais_sklearn": 100.0,
+  "arvore_teste": {
+    "ROC-AUC": 0.7090227189748097,
+    "PR-AUC": 0.17554936374570146,
+    "Accuracy": 0.8325610132839049,
+    "Precision": 0.1991425025386438,
+    "Recall": 0.3554884189325277,
+    "F1": 0.2552791437662713,
+    "VN": 49440.0,
+    "FP": 7098.0,
+    "FN": 3200.0,
+    "VP": 1765.0
+  },
+  "importancia_por_origem_pct": {
+    "Bureau": 0.1,
+    "Interno": 7.3,
+    "Pedido": 6.8,
+    "Scores externos": 85.7
+  },
+  "modelo_final": {
+    "nome": "Modelo final (GB otimizado)",
+    "valores_em_falta": "modelo",
+    "n_arvores": 267,
+    "limiar": 0.650162615218285,
+    "parametros": {
+      "learning_rate": 0.05,
+      "max_iter": 1500,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 100,
+      "l2_regularization": 1.0,
+      "early_stopping": true,
+      "validation_fraction": 0.1,
+      "n_iter_no_change": 20,
+      "class_weight": "balanced",
+      "random_state": 42
+    },
+    "teste": {
+      "ROC-AUC": 0.7709106659346687,
+      "PR-AUC": 0.2559499952815454,
+      "Accuracy": 0.8467391834544656,
+      "Precision": 0.2502519314746389,
+      "Recall": 0.4501510574018127,
+      "F1": 0.3216753022452505,
+      "VN": 49842.0,
+      "FP": 6696.0,
+      "FN": 2730.0,
+      "VP": 2235.0,
+      "Tempo de treino (s)": 34.64463439500014
+    },
+    "importancia_por_origem_pct": {
+      "Bureau": 2.4,
+      "Interno": 18.3,
+      "Pedido": 25.3,
+      "Scores externos": 54.0
+    }
+  }
+}
