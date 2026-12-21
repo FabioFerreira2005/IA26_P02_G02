@@ -1,0 +1,4 @@
+﻿,n.º de nós,ROC-AUC (validação),tempo de treino (s)
+A nossa árvore,123.0,0.7121496441448453,4.981096573000059
+"scikit-learn, mesmos limiares",123.0,0.7121488425950542,
+"scikit-learn, todos os limiares",123.0,0.7113517743578203,3.217604976000075
