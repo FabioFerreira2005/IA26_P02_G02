@@ -1,0 +1,83 @@
+{
+  "clientes": 307511,
+  "variaveis_conjunto_A": [
+    "IDADE_ANOS",
+    "ANOS_EMPREGO",
+    "SEM_EMPREGO_REGISTADO",
+    "LOG_RENDIMENTO",
+    "LOG_CREDITO",
+    "RACIO_ANUIDADE_RENDIMENTO",
+    "EDUCACAO_NIVEL",
+    "CNT_FAM_MEMBERS"
+  ],
+  "variaveis_conjunto_B": [
+    "IDADE_ANOS",
+    "ANOS_EMPREGO",
+    "SEM_EMPREGO_REGISTADO",
+    "LOG_RENDIMENTO",
+    "LOG_CREDITO",
+    "RACIO_ANUIDADE_RENDIMENTO",
+    "EDUCACAO_NIVEL",
+    "CNT_FAM_MEMBERS",
+    "EXT_SOURCE_2",
+    "LOG_N_CREDITOS_ANTERIORES",
+    "PCT_PRESTACOES_ATRASO",
+    "UTIL_MEDIA_CARTAO",
+    "LOG_N_PEDIDOS_RECUSADOS"
+  ],
+  "k_testados": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "k_cotovelo": 5,
+  "k_maior_silhouette": 2,
+  "k_menor_davies_bouldin": 10,
+  "k_final": 5,
+  "silhouette_final": 0.12492310624553304,
+  "davies_bouldin_final": 2.2444519374398535,
+  "clusters": [
+    {
+      "cluster": 0,
+      "nome": "Créditos elevados e emprego estável",
+      "clientes": 87655,
+      "taxa_incumprimento": 0.06968227710912099,
+      "sem_historial_externo": 0.09895613484684274
+    },
+    {
+      "cluster": 1,
+      "nome": "Jovens, créditos pequenos e rendimento baixo",
+      "clientes": 77395,
+      "taxa_incumprimento": 0.11582143549324891,
+      "sem_historial_externo": 0.22150009690548486
+    },
+    {
+      "cluster": 2,
+      "nome": "Rendimento e escolaridade mais altos",
+      "clientes": 60315,
+      "taxa_incumprimento": 0.0496062339384896,
+      "sem_historial_externo": 0.1021636408853519
+    },
+    {
+      "cluster": 3,
+      "nome": "Pensionistas / sem emprego registado",
+      "clientes": 52767,
+      "taxa_incumprimento": 0.05128205128205128,
+      "sem_historial_externo": 0.15225424981522542
+    },
+    {
+      "cluster": 4,
+      "nome": "Uso intensivo do cartão",
+      "clientes": 29379,
+      "taxa_incumprimento": 0.13802375846693216,
+      "sem_historial_externo": 0.13638993839136798
+    }
+  ],
+  "k_sem_historial": 5
+}

@@ -1,0 +1,6 @@
+﻿Cluster,Nome,Clientes,Taxa de incumprimento (%),Risco relativo (× média do grupo)
+0,Créditos elevados e emprego estável,12339,9.093119377583273,0.8980909019547132
+1,"Jovens, créditos pequenos e rendimento baixo",12039,14.17061217709112,1.3995744851594147
+2,Pensionistas / sem emprego registado,7929,6.444696683062177,0.6365168229490622
+3,Rendimento e escolaridade mais altos,7566,5.828707375099127,0.5756780315276275
+4,Uso intensivo do cartão,4147,16.325054256088738,1.612360081563891

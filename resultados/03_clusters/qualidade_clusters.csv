@@ -1,0 +1,6 @@
+﻿Cluster,Nome,Silhouette médio,Clientes com silhouette < 0 (%)
+0,Créditos elevados e emprego estável,0.10287149173406542,0.7712082262210797
+1,"Jovens, créditos pequenos e rendimento baixo",0.10117038789028127,1.4007003501750876
+2,Rendimento e escolaridade mais altos,0.11563268565115127,0.819672131147541
+3,Pensionistas / sem emprego registado,0.22129682871057493,0.0
+4,Uso intensivo do cartão,0.10294675088339662,15.803814713896458
