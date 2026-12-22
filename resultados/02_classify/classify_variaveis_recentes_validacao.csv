@@ -1,0 +1,4 @@
+﻿VALIDAÇÃO (é aqui que se decide),Todos,Com historial externo,Sem historial externo
+C sem as 12 variáveis recentes (14 de historial interno),0.7677126909253753,0.7690253502891093,0.7524732247949817
+C completo (26 de historial interno),0.7752445158809369,0.7748293079563838,0.7698652781736813
+Ganho das 12 variáveis,0.007531824955561595,0.005803957667274484,0.017392053378699646

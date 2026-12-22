@@ -5,20 +5,20 @@
     "teste": 61503
   },
   "colunas_por_conjunto": {
-    "0 · Sem scores": 124,
-    "A · Pedido": 129,
-    "B · + Bureau": 134,
-    "C · + Interno": 160
+    "0 · Sem scores": 119,
+    "A · Pedido": 124,
+    "B · + Bureau": 141,
+    "C · + Interno": 188
   },
   "ganhos_auc": {
     "Modelo final (GB otimizado) · Com historial externo": {
-      "Ganho dos scores (0 → A)": 0.05749159318671426,
-      "Ganho do bureau (A → B)": 0.0022390354281272007,
+      "Ganho dos scores (0 → A)": 0.06127330756329252,
+      "Ganho do bureau (A → B)": 0.0015385093003092987,
       "Ganho do interno (B → C)": 0.015884415940070173
     },
     "Modelo final (GB otimizado) · Sem historial externo": {
-      "Ganho dos scores (0 → A)": 0.03321800790101903,
-      "Ganho do bureau (A → B)": 0.00213730038069726,
+      "Ganho dos scores (0 → A)": 0.03664202863832178,
+      "Ganho do bureau (A → B)": -0.0015448586997515168,
       "Ganho do interno (B → C)": 0.027391031224385576
     },
     "A nossa árvore · Com historial externo": {
@@ -39,10 +39,10 @@
       "Grupo": "Nenhum historial (nem interno)",
       "Clientes": 427,
       "Incumpridores": 37,
-      "ROC-AUC": 0.7196119196119196,
-      "IC 95% inf.": 0.6451736646604938,
-      "IC 95% sup.": 0.7917147379423664,
-      "PR-AUC": 0.22649424641742907
+      "ROC-AUC": 0.733957033957034,
+      "IC 95% inf.": 0.6560588516905149,
+      "IC 95% sup.": 0.8053824202207678,
+      "PR-AUC": 0.23153481851457572
     },
     {
       "Modelo": "Modelo final (GB otimizado)",
@@ -50,10 +50,10 @@
       "Grupo": "Nenhum historial (nem interno)",
       "Clientes": 427,
       "Incumpridores": 37,
-      "ROC-AUC": 0.8036729036729037,
-      "IC 95% inf.": 0.7149347255734045,
-      "IC 95% sup.": 0.8743414645973493,
-      "PR-AUC": 0.36121195978325793
+      "ROC-AUC": 0.8043659043659044,
+      "IC 95% inf.": 0.7206775268838912,
+      "IC 95% sup.": 0.8736984805792505,
+      "PR-AUC": 0.34666063728790364
     },
     {
       "Modelo": "Modelo final (GB otimizado)",
@@ -135,28 +135,30 @@
     "min_samples_split": 4920
   },
   "limiares": {
-    "Referência (classe maioritária)": 0.08072908198107379,
-    "Regressão logística": 0.6791698650549945,
-    "SVM linear": 0.30700964941476916,
-    "Árvore do scikit-learn": 0.6719272361699408,
+    "Referência (classe maioritária)": 1.0,
+    "Regressão logística": 0.6620165475163035,
+    "SVM linear": 0.27182343619207516,
+    "Árvore do scikit-learn": 0.6719272361699439,
     "A nossa árvore": 0.6684037524958976,
-    "Random Forest": 0.5551044762517445,
-    "Gradient boosting": 0.6382996875096032,
+    "Random Forest": 0.5399522767985492,
+    "Gradient boosting": 0.659738046409189,
+    "Bagging das nossas árvores": 0.6284180043542813,
     "Modelo final (GB otimizado)": 0.650162615218285
   },
   "tempos_treino_s": {
-    "A nossa árvore": 5.468952131000151,
-    "Referência (classe maioritária)": 0.01055569100003595,
-    "Regressão logística": 3.0907141899999715,
-    "SVM linear": 43.72260662999997,
-    "Árvore do scikit-learn": 3.620662994999975,
-    "Random Forest": 23.465046927999992,
-    "Gradient boosting": 28.91991616700011,
-    "Modelo final (GB otimizado)": 34.64463439500014
+    "A nossa árvore": 5.4869930190000105,
+    "Referência (classe maioritária)": 0.009328365999863308,
+    "Regressão logística": 3.6757955000000493,
+    "SVM linear": 26.12163082899997,
+    "Árvore do scikit-learn": 3.3793340610000087,
+    "Random Forest": 20.366086964000033,
+    "Gradient boosting": 35.301708913000084,
+    "Bagging das nossas árvores": 168.39954652299957,
+    "Modelo final (GB otimizado)": 31.843478718999904
   },
   "limiar_arvore": 0.6684037524958976,
   "nos_arvore": 101,
-  "tempo_grelha_s": 182.7,
+  "tempo_grelha_s": 185.6,
   "pct_previsoes_iguais_sklearn": 100.0,
   "arvore_teste": {
     "ROC-AUC": 0.7090227189748097,
@@ -175,6 +177,41 @@
     "Interno": 7.3,
     "Pedido": 6.8,
     "Scores externos": 85.7
+  },
+  "bagging": {
+    "opcao": "Profundidade 16, folha ÷ 16",
+    "parametros": {
+      "max_depth": 16,
+      "criterion": "gini",
+      "min_samples_leaf": 153,
+      "min_samples_split": 307
+    },
+    "n_arvores": 40,
+    "nos_por_arvore": 1060.6,
+    "limiar": 0.6284180043542813,
+    "teste": {
+      "ROC-AUC": 0.7460414026274764,
+      "PR-AUC": 0.2171262036373516,
+      "Accuracy": 0.8484464172479391,
+      "Precision": 0.23236667485868764,
+      "Recall": 0.3808660624370594,
+      "F1": 0.2886361901854537,
+      "VN": 50291.0,
+      "FP": 6247.0,
+      "FN": 3074.0,
+      "VP": 1891.0,
+      "Tempo de treino (s)": 168.39954652299957
+    }
+  },
+  "recall_minimo": {
+    "valor": 0.35,
+    "limiares": {
+      "A nossa árvore": 0.6684037524958976,
+      "Bagging das nossas árvores": 0.6487867831303493,
+      "Regressão logística": 0.7201079861651252,
+      "Random Forest": 0.5804164249582551,
+      "Modelo final (GB otimizado)": 0.7119994044285541
+    }
   },
   "modelo_final": {
     "nome": "Modelo final (GB otimizado)",
@@ -204,12 +241,12 @@
       "FP": 6696.0,
       "FN": 2730.0,
       "VP": 2235.0,
-      "Tempo de treino (s)": 34.64463439500014
+      "Tempo de treino (s)": 31.843478718999904
     },
     "importancia_por_origem_pct": {
-      "Bureau": 2.4,
+      "Bureau": 2.8,
       "Interno": 18.3,
-      "Pedido": 25.3,
+      "Pedido": 24.9,
       "Scores externos": 54.0
     }
   }
