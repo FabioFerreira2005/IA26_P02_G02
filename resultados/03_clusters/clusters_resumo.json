@@ -40,7 +40,7 @@
   "k_maior_silhouette": 2,
   "k_menor_davies_bouldin": 10,
   "k_final": 5,
-  "silhouette_final": 0.12492310624553304,
+  "silhouette_final": 0.12492310624551138,
   "davies_bouldin_final": 2.2444519374398535,
   "clusters": [
     {
@@ -79,5 +79,20 @@
       "sem_historial_externo": 0.13638993839136798
     }
   ],
-  "k_sem_historial": 5
+  "k_sem_historial": 5,
+  "estabilidade_ari_medio": {
+    "2": 0.9998409403280328,
+    "3": 0.9229621362575631,
+    "4": 0.9342881711111599,
+    "5": 0.9415479368622116,
+    "6": 0.7297441833212466,
+    "7": 0.9493461214617062,
+    "8": 0.9645607494191307
+  },
+  "risco_sem_historial_explicado_pela_composicao_pct": {
+    "direta": 30.98505580630182,
+    "inversa": 41.84791529140227,
+    "direta_sem_variavel_bureau": 10.814820161262318,
+    "inversa_sem_variavel_bureau": 15.5096556028124
+  }
 }
