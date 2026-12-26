@@ -13,10 +13,13 @@
   },
   "melhoria_minima_lift_redundancia": 0.05,
   "regras_todos_antes_filtro": 337,
-  "regras_sem_historial_antes_filtro": 401,
+  "regras_sem_historial_antes_filtro": 399,
   "regras_com_historial_antes_filtro": 260,
   "regras_todos": 87,
-  "regras_sem_historial": 121,
+  "regras_sem_historial": 119,
   "regras_com_historial": 75,
-  "regras_na_metade_a": 85
+  "regras_na_metade_a": 85,
+  "regras_sem_historial_na_metade_a": 105,
+  "perfis_sem_historial_avaliados": 15,
+  "perfis_sem_historial_que_cumprem_em_b": 14
 }
