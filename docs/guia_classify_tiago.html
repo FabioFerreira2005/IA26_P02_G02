@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="pt-PT"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Do pedido à previsão · IA G02</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#192f34;font:17px/1.6 system-ui,sans-serif}
+header{background:#113a40;color:#f8f7ef;padding:42px 0 34px}main,header div,nav{width:min(1080px,92%);margin:auto}
+small,b,strong,summary{font-weight:700}small{font-size:12px;letter-spacing:2px;color:#99e3c2}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1;margin:.35em 0}h1{font-size:clamp(38px,6vw,68px)}h2{font-size:36px}h3{margin:0 0 8px}p{margin:8px 0 15px;max-width:80ch}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:14px 0;border-bottom:1px solid #ccd5cb}
+button{border:none;background:transparent;color:inherit;padding:12px 17px;border-radius:7px;cursor:pointer;font:600 16px system-ui}
+button[aria-selected=true]{background:#126553;color:white}button:hover{box-shadow:inset 0 0 0 2px #126553}
+section{padding:24px 0 60px}article,aside{background:white;border:1px solid #dfe3dd;padding:20px 24px;border-radius:12px;margin:14px 0}
+aside{background:#dff1e7;border-left:5px solid #126553}a,b{color:#106252}code{font-size:.9em;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px;margin:18px 0}.grid article{margin:0}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:15px;background:white}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid #dae2dc}th{background:#183f44;color:white}
+input{max-width:100%}footer{font-size:14px;padding:18px 0;border-top:1px solid #bec9c4}
+@media print{section[hidden]{display:block}nav,input{display:none}article,tr{break-inside:avoid}section{break-before:page}}
+#v18{background:#dff1e7;border:2px solid #126553}.versao{display:flex;flex-direction:column}.versao b{margin-top:auto;font-size:14px}</style>
+<header><div><small>IA 2026–27　 /　 G02　 /　 HOME CREDIT</small><h1>Do pedido à previsão</h1>Guia de estudo de Tiago Gonçalves · 02_classify.ipynb</div></header>
+<nav role="tablist" aria-label="Guia de classificação">
+<button role="tab">01　O nosso classify</button><button role="tab">02　Comparação</button><button role="tab">03　Versão conjunta</button><button role="tab">04　Extras</button><button role="tab">05　Da V1 à V20</button></nav>
+<main>
+<section>
+<h2>V18 · Como decidimos que pedidos rever?</h2>
+<p>A solução final usa <b>dez árvores de decisão implementadas de raiz</b>. Cada uma estima o risco de dificuldade de pagamento. Se a média ultrapassar 16,006% (valor arredondado), o pedido é sinalizado para revisão.</p>
+<aside><b>O resultado em 61 503 pedidos de teste</b><p>Dos 7 353 alertas, 1 767 correspondiam a clientes com dificuldades de pagamento. A V18 evitou 1 851 falsos alertas face à V13, mas deixou de identificar 77 casos. O recall global ficou em 35,59%, acima do mínimo de 35%.</p></aside>
+<h2>Do pedido ao alerta</h2>
+<div class="grid">
+<article><h3>01 · Definir o objetivo</h3>Queríamos aumentar a proporção de alertas corretos (precision) sem deixar de identificar pelo menos 35% dos casos reais (recall). Esta meta aplica-se ao conjunto de clientes. Verificámos também os resultados por historial externo.</article>
+<article><h3>02 · Separar treino e teste</h3>Dos 307 511 clientes do Home Credit, reservámos 20% para teste. Preservámos a proporção de clientes com e sem historial e de casos de cada classe. Os restantes 246 008 serviram para treinar e validar.</article>
+<article><h3>03 · Preparar 100 atributos</h3>Usámos informação numérica do pedido, scores, créditos externos e comportamento na Home Credit. Excluímos o identificador e o alvo. Aprendemos até 20 intervalos por variável nos dados de treino de cada divisão. O código zero distingue valores em falta.</article>
+<article><h3>04 · Construir cada árvore</h3>Em cada nó comparamos cortes binários e escolhemos o que mais reduz a impureza de Gini. Limitámos a profundidade a 9, com pelo menos 200 clientes para dividir um nó e 100 por folha. Uma folha com 18 positivos em 100 exemplos estima risco de 18%.</article>
+<article><h3>05 · Combinar dez árvores</h3>Com <i>bagging</i>, cada árvore aprende com uma amostra de treino sorteada com reposição. Todas podem usar os 100 atributos. Calculamos a média dos dez riscos para reduzir a influência de uma divisão pouco representativa numa só árvore.</article>
+<article><h3>06 · Escolher o limiar</h3>Dividimos o treino em cinco partes. Cada cliente recebeu uma previsão de árvores que não o viram no treino. Comparámos cinco e dez árvores e os cortes possíveis nos riscos. A V18 venceu em validação com 24,22% de precision e 35,08% de recall.</article>
+</div>
+<article><h3>Exemplo ilustrativo · Porque usamos a média?</h3>Se cinco árvores estimarem 12% e as outras cinco estimarem 22%, a média será 17%. O pedido gera um alerta, embora nenhuma árvore atribua mais de 50% de risco. A média preserva informação que se perderia ao converter cada estimativa numa classe antes da votação.</article>
+<h2>Resultados da V18 por historial externo</h2>
+<div class="scroll"><table><thead><tr><th>Grupo</th><th>Precision</th><th>Recall</th><th>F1</th><th>Detetados</th><th>Falsos alertas</th></tr></thead><tbody><tr><td>Todos</td><td>24,03%</td><td>35,59%</td><td>0,2869</td><td>1 767</td><td>5 586</td></tr><tr><td>Com historial</td><td>23,66%</td><td>34,32%</td><td>0,2801</td><td>1 398</td><td>4 510</td></tr><tr><td>Sem historial</td><td>25,54%</td><td>41,41%</td><td>0,3159</td><td>369</td><td>1 076</td></tr></tbody></table></div>
+<p><b>O mínimo de recall não foi atingido nos dois grupos.</b> Com historial, a V18 detetou 1 398 dos 4 074 casos (34,32%). Sem historial, detetou 369 dos 891 (41,41%). Esta comparação descreve o desempenho da V18. Para isolar o contributo do historial interno, usamos a experiência de remoção de atributos da secção 10 do notebook.</p>
+<div class="grid"><article><h3>Como ler os erros</h3>O conjunto de árvores acertou em 50 952 clientes sem dificuldades e falhou 3 198 casos de dificuldade. Apenas cerca de um em quatro alertas estava correto. O modelo serve de apoio à revisão e não justifica uma recusa automática.</article>
+<article><h3>Porque mantivemos a V18</h3>A V19 evitou mais 96 falsos alertas no teste para o mesmo número de deteções. A V18 já tinha sido escolhida em validação, com precision de 24,22% contra 23,46%. O teste foi observado em experiências anteriores, pelo que seria necessária outra amostra para confirmação independente.</article></div>
+<p><a href="../02_classify.ipynb">Notebook · secções 24–29</a> · <a href="../resultados/02_classify_tiago/validacao_v14_v20.csv">Validação</a> · <a href="../resultados/02_classify_tiago/comparacao_v1_v20.csv">Resultados por grupo</a></p>
+</section>
+<section hidden>
+<h2>Duas formas de estudar o risco</h2>
+<p>A comparação usa o guia de estudo e os ficheiros exportados da versão de Alexandre. A aba 03 acrescenta a comparação direta do código dos dois notebooks. Os números abaixo descrevem as execuções do grupo já guardadas.</p>
+<div class="scroll"><table><thead><tr><th>Decisão</th><th>Tiago</th><th>Alexandre</th></tr></thead><tbody>
+<tr><td>Árvore</td><td>ID3 adaptado, um ramo por categoria e atributo retirado do percurso.</td><td>Árvore própria com cortes binários sobre variáveis discretizadas.</td></tr>
+<tr><td>Divisão</td><td>80% treino, 20% teste. Cinco folds na escolha final do limiar.</td><td>60% treino, 20% validação e 20% teste.</td></tr>
+<tr><td>Pesquisa</td><td>30 mil na triagem, 120 mil na confirmação e 246 008 na validação final das árvores.</td><td>60 000 clientes, ordenação por ROC-AUC média.</td></tr>
+<tr><td>Decisão</td><td>Maioria até à V12. Na V13, risco superior a 0,14. Na V18, média acima de 0,1600594.</td><td>Estuda pesos, redução da classe maioritária e escolha de limiar.</td></tr>
+<tr><td>Atributos</td><td>31 em E na V1. A V8 regista 205 atributos no último fold da amostra de 30 mil e a V13 usa 100 numéricas.</td><td>Até 160 colunas preparadas. Compara quatro conjuntos principais.</td></tr>
+<tr><td>Modelo em destaque</td><td>Árvore própria com leitura dos ramos e percursos.</td><td>Gradient boosting otimizado após comparação com a árvore.</td></tr>
+<tr><td>Historial</td><td>F1, precisão, recall e contagens para cada grupo e conjunto.</td><td>ROC-AUC e PR-AUC por grupo, com intervalos para ROC-AUC.</td></tr>
+</tbody></table></div>
+<h3>Resultados da classe 1 no teste</h3>
+<div class="scroll"><table><thead><tr><th>Versão</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>FN</th><th>FP</th></tr></thead><tbody>
+<tr><td>Alexandre · árvore</td><td>0,833</td><td>0,199</td><td>0,355</td><td>0,255</td><td>3 200</td><td>7 098</td></tr>
+<tr><td>Alexandre · GB final</td><td>0,847</td><td>0,250</td><td>0,450</td><td>0,322</td><td>2 730</td><td>6 696</td></tr>
+<tr><td>Tiago · V18 (oficial)</td><td>0,8572</td><td>0,2403</td><td>0,3559</td><td>0,2869</td><td>3198</td><td>5586</td></tr><tr><td>Tiago · V13</td><td>0,8283</td><td>0,1987</td><td>0,3714</td><td>0,2589</td><td>3121</td><td>7437</td></tr><tr id="ours"><td>Tiago · V1 ID3</td><td>0,884</td><td>0,158</td><td>0,100</td><td>0,123</td><td>4 469</td><td>2 636</td></tr><tr><td>Tiago · V5 binária</td><td>0,899</td><td>0,213</td><td>0,091</td><td>0,127</td><td>4 514</td><td>1 669</td></tr></tbody></table></div>
+<article><h3>O que explica a diferença?</h3><p>A V13 detetou mais 79 casos e produziu mais 339 falsos alertas do que a árvore de Alexandre nas respetivas execuções. A proximidade do F1 não demonstra superioridade.</p>Na execução guardada, a árvore de Alexandre identificou 1 765 casos e a V1 do Tiago identificou 496. A primeira também produziu mais 4 462 falsos alertas. As versões diferem nas variáveis, na estrutura da árvore e na decisão de classe. Estes resultados não isolam o efeito de cada escolha. <a href="../resultados/02_classify_tiago/modelos.csv">Ver resultados do Tiago</a>.</article>
+<article><label for="csv"><b>Atualizar apenas a V1</b> · Seleciona o ficheiro <code>modelos.csv</code> gerado na secção 12.</label><p><input type="file" id="csv" accept=".csv"></p><span id="status" role="status">Leitura local, válida até recarregar a página.</span></article>
+<aside><strong>O que podemos concluir?</strong> Na execução de Alexandre, o modelo final detetou mais 470 positivos e gerou menos 402 falsos alertas do que a árvore. Para comparar as duas árvores de forma controlada é preciso confirmar os mesmos clientes, variáveis e regras de decisão. Ter o mesmo tamanho de teste não garante essa equivalência.</aside>
+<p>Nos clientes sem historial, o modelo final de Alexandre passou de 0,718 para 0,746 de ROC-AUC ao incluir dados internos. Isso mede ordenação de risco. O F1 do Tiago mede o resultado das decisões de classe. Não se pode subtrair um ao outro.</p>
+<p>Fontes locais · <a href="guia_estudo_alexandre.html">Guia</a> · <a href="../resultados/02_classify/classify_resumo.json">Resumo</a> · <a href="../resultados/02_classify/classify_modelo_final.csv">Teste</a> · <a href="../resultados/02_classify/classify_conjuntos_variaveis.csv">Grupos</a></p>
+</section><section hidden>
+<h2>Como juntar os dois notebooks?</h2>
+<aside><b>Manteria a V18 como modelo final e usaria o trabalho do Alex para testar a árvore, explicar as decisões e medir o contributo do historial.</b> A árvore individual continua a ser o centro da avaliação pedida pelo professor. O <i>bagging</i> mostra o que ganhamos ao combinar dez árvores. Esta aba descreve uma proposta de integração. Os resultados da V18 continuam a ser os da execução original.</aside>
+<p>Comparei diretamente o <a href="../02_classify.ipynb">notebook do Tiago</a> com o <a href="../02_classify_ALEX.ipynb">notebook do Alexandre</a>. Os números de secção abaixo remetem para os dois ficheiros.</p>
+<h2>O que aproveitar do Alex</h2>
+<article><h3>1 · Testar a árvore binária antes de combinar dez árvores</h3>
+<p><b>Alex · §4.1</b> O exemplo com oito clientes verifica à mão a divisão e o ganho de Gini. Depois o Alex compara a sua árvore com a do scikit-learn usando os mesmos cortes e verifica o número de nós e a coincidência das previsões.</p>
+<p><b>Integração · V2 e V18</b> Manter o exemplo de seis clientes da V1 para explicar entropia e acrescentar o exemplo do Alex para a divisão binária. Testar uma árvore da V18 com os mesmos clientes, códigos discretizados, critério e mínimos da biblioteca. Comparar as probabilidades das folhas antes de aplicar o limiar. Se houver divergências, inspecionar empates entre cortes e regras de paragem.</p>
+<p>O Alex exige mais de 99,9% de coincidência no seu teste. Só podemos atribuir esse resultado à nossa implementação depois de repetir a verificação.</p></article>
+<article><h3>2 · Comparar a preparação dos atributos</h3>
+<p><b>Alex · §§3.1–3.3</b> A classe <code>Preparador</code> aprende as medianas e categorias no treino. Preenche as faltas do <i>bureau</i> com zero, usa a mediana nas restantes numéricas quando é preciso preencher e reúne categorias com frequência inferior a 1% em «Outros».</p>
+<p><b>Integração · V8, V9 e V18</b> A V18 usa 100 atributos numéricos e reserva um código para valores em falta. Primeiro testar a imputação do Alex nas mesmas colunas. Só depois acrescentar as categorias agrupadas. Assim distinguimos o efeito de preencher faltas do efeito de acrescentar informação. Aprender o preparador e os intervalos dentro de cada fold.</p>
+<p>Nos dados do <i>bureau</i>, conservar <code>TEM_HISTORIAL</code> para distinguir quem não tem registo de quem tem crédito registado e dívida zero.</p></article>
+<article><h3>3 · Explicar a árvore e a decisão final</h3>
+<p><b>Alex · §§4, 6.1 e 11</b> A classe <code>ArvoreDecisao</code> acumula o ganho de cada divisão ponderado pelo peso do nó. A função <code>imprimir_arvore</code> mostra as primeiras perguntas, o risco e a dimensão dos nós. A função <code>arvore_para_dict</code> exporta a estrutura para JSON.</p>
+<p><b>Integração · V13 e V18</b> Adaptar estas funções à estrutura da nossa árvore, guardar os limites dos intervalos e mostrar os três primeiros níveis de uma árvore. Para um alerta correto e um falso alerta, apresentar os dez riscos individuais, a média e a comparação com o limiar de 0,1601. Uma árvore ilustra um percurso. A média das dez explica a decisão final.</p>
+<p>Para resumir o conjunto, calcular a importância normalizada de cada atributo em cada árvore e apresentar a média das dez. Agrupar também por origem dos dados. A importância descreve o uso da variável pelo modelo e não demonstra causalidade.</p></article>
+<article><h3>4 · Responder à pergunta central com a própria V18</h3>
+<p><b>Alex · §§10.1–10.3</b> O Alex separa os clientes sem historial interno nem externo e mede o contributo dos 12 atributos da secção 8.5 da EDA. A nossa experiência inicial destaca quatro indicadores recentes. Os doze incluem também condições de crédito e medidas acumuladas.</p>
+<p><b>Integração · V1, V18 e V20</b> Repetir na V18 a comparação por fontes feita na V1. Para cada conjunto de variáveis, mostrar quantos clientes e positivos existem, precision, recall, F1 e falsos alertas. Separar clientes com historial externo, sem historial externo mas com interno e sem qualquer historial. Usar a V20 para verificar se treinar por grupo acrescenta valor.</p>
+<aside><b>O que ainda falta demonstrar</b> A V18 detetou 369 dos 891 casos sem historial externo. Esse resultado mede o desempenho do modelo completo. Para saber quanto ajudou o historial interno é preciso voltar a treinar a V18 sem essas variáveis e comparar nos mesmos clientes.</aside></article>
+<h2>Os conjuntos de dados têm nomes diferentes</h2>
+<p>Por exemplo, o conjunto A do Alex já inclui os scores. O nosso A exclui-os. Na versão conjunta usaria nomes descritivos e confirmaria as colunas antes de comparar resultados.</p>
+<div class="scroll"><table><thead><tr><th>Informação</th><th>Tiago · §3.1</th><th>Alex · §3.1</th></tr></thead><tbody>
+<tr><td>Pedido sem scores</td><td>A</td><td>0</td></tr>
+<tr><td>Pedido com scores</td><td>B</td><td>A</td></tr>
+<tr><td>Adicionar bureau</td><td>C</td><td>B</td></tr>
+<tr><td>Adicionar informação interna</td><td>D e depois E</td><td>C, com análise separada na §10.3</td></tr>
+<tr><td>Pedido e interno sem scores nem bureau</td><td>F</td><td>Sem equivalente direto nos quatro conjuntos</td></tr>
+</tbody></table></div>
+<p>As correspondências indicam a origem da informação. As listas de atributos e a codificação diferem entre notebooks.</p>
+<h2>Que versões levar para a defesa?</h2>
+<div class="grid">
+<article><h3>V1–V5 · Construir e testar</h3>Explicar o ID3 da V1, a passagem aos cortes binários e o sobreajuste da V5. Juntar os testes do Alex e a sua experiência de ajustar o mínimo por folha à dimensão do treino (§6).</article>
+<article><h3>V6–V13 · Explicar o limiar</h3>Resumir as primeiras experiências de votação e usar a V13 para mostrar a mesma árvore a 0,50 e 0,14. A experiência sem tratamento do Alex (§7) permite discutir o mesmo efeito noutra árvore.</article>
+<article><h3>V14–V17 · Escolher o objetivo</h3>Mostrar como a V15 e a V16 usam a mesma configuração com limiares diferentes. Justificar a passagem de maximizar F1 para maximizar precision com recall mínimo de 35%.</article>
+<article><h3>V18–V20 · Justificar o lançamento</h3>Apresentar a V18, explicar por que a V19 ficou atrás em validação e usar a V20 para discutir especialização. Fechar com a análise por origem e historial proposta pelo Alex.</article>
+</div>
+<h2>Como validar a junção</h2>
+<ol><li>Fixar os mesmos clientes e as mesmas cinco divisões de treino. O Alex separa 60/20/20 e o Tiago usa 80/20 com validação cruzada. Os resultados atuais não isolam o efeito do algoritmo.</li>
+<li>Comparar primeiro as árvores individuais com os mesmos dados e sem pesos. Repetir cada alteração de preparação separadamente e só depois avaliar o conjunto de dez árvores.</li>
+<li>Escolher os limiares pelas previsões de validação, mantendo o mínimo global de 35% de recall. Comparar também o número de falsos alertas e os casos perdidos em cada grupo.</li>
+<li>Reservar uma nova amostra para confirmação independente se estiver disponível. O teste atual já foi consultado nas duas investigações.</li></ol>
+<aside><b>O que deixaria como complemento</b> Os pesos de classe, a redução da classe maioritária e o <i>gradient boosting</i> otimizado do Alex (§§7–9) ajudam a contextualizar os resultados. Manteria estas experiências fora do núcleo da entrega para respeitar a matéria escolhida e conservar a árvore de raiz como ponto de partida.</aside>
+</section>
+<section hidden>
+<h2>Extras para uma investigação futura</h2>
+<p>O ajuste do limiar passou à V13 por autorização explícita. As restantes propostas continuam fora do notebook. Cada experiência procura esclarecer uma limitação concreta.</p>
+<div class="grid">
+<article><h3>1 · Ajustar o limiar (já executado)</h3>Guardar a proporção de positivos em cada folha e comparar limiares com previsões de validação. Um limiar inferior a 50% pode recuperar incumpridores, mas também gerar mais falsos alertas. Fixar o valor antes de avaliar o teste.</article>
+<article><h3>2 · Pesos de classe</h3>Dar maior peso aos positivos nas contagens de impureza e na votação da folha. Comparar com a árvore original no mesmo teste. Os pesos alteram a aprendizagem, enquanto o limiar altera a decisão posterior.</article>
+<article><h3>3 · PR-AUC e ROC-AUC</h3>Usar a proporção de positivos nas folhas para ordenar clientes. A curva precision–recall mostra como a qualidade dos alertas varia com a cobertura. A ROC mede a separação entre classes ao variar o limiar. Comparar cada métrica com a sua própria referência.</article>
+<article><h3>4 · Bootstrap emparelhado</h3>Reamostrar clientes de teste com reposição e calcular em cada repetição a diferença de F1 entre C e E nos mesmos clientes. Um intervalo que atravesse zero aconselha prudência ao afirmar que o historial interno ajudou.</article>
+<article><h3>5 · Gradient boosting</h3>Adicionar sucessivamente árvores pequenas que procuram reduzir os erros da previsão acumulada. Comparar com o ID3 usando os mesmos atributos e clientes para medir o ganho face à perda de simplicidade na explicação.</article>
+<article><h3>6 · F2 e custos dos erros</h3>O F2 dá mais importância ao recall. Se houver custos justificáveis, comparar também FP × custo de revisão + FN × custo de um caso perdido. Sem valores reais, apresentar apenas cenários hipotéticos.</article>
+</div></section>
+<section hidden><h2>Da V1 à V20</h2><p>Cada ficha explica o que testámos e mostra os resultados da classe 1 nos mesmos 61 503 clientes de teste. Os limiares estão arredondados. A escolha da versão oficial usou os dados de validação.</p><h2>V1–V7 · Estrutura e crescimento</h2><div class="grid"><article class="versao" id="v1"><h3>V1 · ID3 de raiz</h3><p>Um ramo por categoria, 31 atributos e maioria da folha. A pesquisa escolheu Gini, profundidade 9 e folha mínima de 1. Os 43 228 nós sugeriram fragmentação excessiva.</p><b>Precision 15,84% · Recall 9,99% · F1 0,1225</b></article><article class="versao" id="v2"><h3>V2 · Divisões binárias</h3><p>Mantivemos cinco intervalos e profundidade 9. Dois ramos por corte permitem reutilizar atributos. A árvore ficou com 905 nós, mas detetou apenas 23 casos.</p><b>Precision 23,96% · Recall 0,46% · F1 0,0091</b></article><article class="versao" id="v3"><h3>V3 · Discretização</h3><p>Comparámos 3, 5, 10 e 20 intervalos por quantis e cinco de largura constante. Os 20 intervalos por quantis permitiram cortes mais finos.</p><b>Precision 31,25% · Recall 1,71% · F1 0,0325</b></article><article class="versao" id="v4"><h3>V4 · Crescimento da árvore</h3><p>Variámos profundidade, mínimos de divisão e folha, ganho mínimo e critério. Venceram Gini, profundidade 15, divisão a partir de 10 clientes, folha mínima de 1 e ganho mínimo zero.</p><b>Precision 20,04% · Recall 7,85% · F1 0,1129</b></article><article class="versao" id="v5"><h3>V5 · Informação adicional</h3><p>Comparámos 10, 31 e 41 atributos. O bloco de 41 juntou atrasos, recusas, condições de crédito e indicadores de falta. Confirmámos a escolha com 60 mil e 120 mil clientes.</p><b>Precision 21,27% · Recall 9,08% · F1 0,1273</b></article><article class="versao" id="v6"><h3>V6 · Floresta por votação</h3><p>Sorteámos clientes e atributos por nó. Entre as configurações testadas, escolhemos cinco árvores de profundidade 15. A maioria dos votos gerou poucos alertas.</p><b>Precision 32,64% · Recall 1,57% · F1 0,0300</b></article><article class="versao" id="v7"><h3>V7 · Boosting inicial</h3><p>Reforçámos o peso dos erros em dez rondas de profundidade 4. A votação ponderada acabou por prever a classe zero em todo o teste.</p><b>Precision 0,00% · Recall 0,00% · F1 0,0000</b></article></div><h2>V8–V13 · Risco e decisão</h2><div class="grid"><article class="versao" id="v8"><h3>V8 · Risco por folha</h3><p>Guardámos a proporção de positivos em cada folha e comparámos cinco blocos de dados. Na amostra de 30 mil, venceu o bloco completo, incluindo categorias codificadas. A decisão continuou a exigir maioria.</p><b>Precision 20,06% · Recall 8,22% · F1 0,1166</b></article><article class="versao" id="v9"><h3>V9 · Confirmação em maior escala</h3><p>Comparámos os dois blocos finalistas em 120 mil clientes e as árvores finalistas em cinco folds do treino completo. A árvore profunda com 100 atributos numéricos venceu a 0,50.</p><b>Precision 19,38% · Recall 8,72% · F1 0,1203</b></article><article class="versao" id="v10"><h3>V10 · Bagging por votação</h3><p>Treinámos árvores com reposição, mantendo todos os atributos disponíveis. Comparámos 5, 10 e 25 árvores de profundidade 15. Venceram cinco votos.</p><b>Precision 29,03% · Recall 3,30% · F1 0,0593</b></article><article class="versao" id="v11"><h3>V11 · Floresta por votação refinada</h3><p>Repetimos os sorteios da V10, sorteando ainda atributos em cada nó. Comparámos 5, 10 e 25 árvores. Venceu a floresta de cinco.</p><b>Precision 35,58% · Recall 1,17% · F1 0,0226</b></article><article class="versao" id="v12"><h3>V12 · Boosting aprofundado</h3><p>Comparámos profundidades 1, 3 e 5 e acompanhámos os pesos e erros por ronda. A validação escolheu 25 rondas com profundidade 5.</p><b>Precision 43,00% · Recall 3,52% · F1 0,0652</b></article><article class="versao" id="v13"><h3>V13 · Limiar por F1</h3><p>Experimentámos cortes de 0,01 a 0,50. A árvore curta de profundidade 7, folha mínima de 60 e limiar 0,14 tornou-se a referência. Na mesma árvore a 0,50 só detetávamos 14 casos.</p><b>Precision 19,87% · Recall 37,14% · F1 0,2589</b></article></div><h2>V14–V20 · Menos falsos alertas</h2><div class="grid"><article class="versao" id="v14"><h3>V14 · Cortes exatos</h3><p>Conservámos a árvore da V13 e testámos os cortes entre riscos distintos. Com recall mínimo de 35% em validação, o limiar escolhido foi 0,1540.</p><b>Precision 20,11% · Recall 36,03% · F1 0,2581</b></article><article class="versao" id="v15"><h3>V15 · Árvore e limiar por F1</h3><p>Afinámos ambos em conjunto. Com o mínimo de recall de 35%, venceu Gini, profundidade 9, 500 clientes por folha e limiar 0,1323.</p><b>Precision 18,64% · Recall 44,55% · F1 0,2628</b></article><article class="versao" id="v16"><h3>V16 · Prioridade à precision</h3><p>A mesma configuração da V15 passou a usar o limiar 0,1568. O objetivo de maximizar a precision reduziu os falsos alertas, mas também as deteções.</p><b>Precision 21,20% · Recall 35,39% · F1 0,2651</b></article><article class="versao" id="v17"><h3>V17 · Estabilidade das folhas</h3><p>Comparámos mínimos de 100, 300 e 1 000 clientes e o desvio da precision entre folds. Venceram 1 000 por folha e limiar 0,1329. O recall ficou abaixo de 35% no teste.</p><b>Precision 20,22% · Recall 31,36% · F1 0,2459</b></article><article class="versao" id="v18"><h3>V18 · Bagging por risco médio · oficial</h3><p>Substituímos a votação da V10 pela média dos riscos. Dez árvores de profundidade 9, folhas de pelo menos 100 e limiar 0,1601 deram a melhor precision elegível em validação.</p><b>Precision 24,03% · Recall 35,59% · F1 0,2869</b></article><article class="versao" id="v19"><h3>V19 · Floresta por risco médio</h3><p>À média da V18 acrescentámos sorteio de atributos por nó. Venceram dez árvores e limiar 0,1397. A precision foi superior no teste, mas inferior em validação.</p><b>Precision 24,35% · Recall 35,59% · F1 0,2892</b></article><article class="versao" id="v20"><h3>V20 · Especialistas por historial</h3><p>Treinámos duas árvores curtas com discretização própria. Exigimos recall de 35% em cada grupo na validação. Os limiares foram 0,1787 sem historial e 0,1481 com historial.</p><b>Precision 21,12% · Recall 36,62% · F1 0,2679</b></article></div><h2>Como escolhemos a versão oficial</h2><article><h3>Porquê a V18 e não a V19?</h3>A V18 usa bagging com dez árvores de profundidade máxima 9, pelo menos 100 clientes por folha e limiar de 0,1600594 sobre o risco médio. A V19 conseguiu no teste a mesma deteção com 96 falsos alertas a menos. Mantivemos a V18 porque a sua precision de validação foi superior (24,22% contra 23,46%). O requisito de 35% é global. No grupo com historial o recall da V18 foi 34,32% e no grupo sem historial foi 41,41%.</article><h3>Validação · quem passou à comparação final?</h3>
+<p>Usámos uma previsão fora do fold por cliente de treino. Exigimos recall de pelo menos 35% e maximizámos a precision entre as sete propostas. A V15 é a referência de F1. Os códigos numéricos indicam profundidade, mínimo por folha e critério. Nas médias de risco o sufixo indica o número de árvores.</p>
+<div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>versao</th>
+      <th>config</th>
+      <th>limiar</th>
+      <th>sem</th>
+      <th>com</th>
+      <th>Precision</th>
+      <th>Recall</th>
+      <th>F1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>V14</td>
+      <td>curta</td>
+      <td>0,1540</td>
+      <td>—</td>
+      <td>—</td>
+      <td>0,2060</td>
+      <td>0,3564</td>
+      <td>0,2611</td>
+    </tr>
+    <tr>
+      <td>V15</td>
+      <td>9-500-gini</td>
+      <td>0,1323</td>
+      <td>—</td>
+      <td>—</td>
+      <td>0,1924</td>
+      <td>0,4525</td>
+      <td>0,2700</td>
+    </tr>
+    <tr>
+      <td>V16</td>
+      <td>9-500-gini</td>
+      <td>0,1568</td>
+      <td>—</td>
+      <td>—</td>
+      <td>0,2129</td>
+      <td>0,3511</td>
+      <td>0,2651</td>
+    </tr>
+    <tr>
+      <td>V17</td>
+      <td>folha-1000</td>
+      <td>0,1329</td>
+      <td>—</td>
+      <td>—</td>
+      <td>0,1983</td>
+      <td>0,3501</td>
+      <td>0,2532</td>
+    </tr>
+    <tr>
+      <td>V18</td>
+      <td>V18-10</td>
+      <td>0,1601</td>
+      <td>—</td>
+      <td>—</td>
+      <td>0,2422</td>
+      <td>0,3508</td>
+      <td>0,2866</td>
+    </tr>
+    <tr>
+      <td>V19</td>
+      <td>V19-10</td>
+      <td>0,1397</td>
+      <td>—</td>
+      <td>—</td>
+      <td>0,2346</td>
+      <td>0,3502</td>
+      <td>0,2809</td>
+    </tr>
+    <tr>
+      <td>V20</td>
+      <td>especialistas</td>
+      <td>—</td>
+      <td>0,1787</td>
+      <td>0,1481</td>
+      <td>0,2098</td>
+      <td>0,3545</td>
+      <td>0,2636</td>
+    </tr>
+  </tbody>
+</table></div>
+<h3>Teste · 61 503 clientes</h3><p>A V18 gerou 5586 falsos alertas (1851 menos do que a V13) e detetou 1767 dos 4 965 casos (77 menos). O F1 passou de 0,2589 para 0,2869. O teste já tinha sido observado. Não trocamos a candidata depois de ver esta tabela.</p>
+<div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>versao</th>
+      <th>Precision</th>
+      <th>Recall</th>
+      <th>F1</th>
+      <th>FP</th>
+      <th>VP</th>
+      <th>FN</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>V13</td>
+      <td>0,1987</td>
+      <td>0,3714</td>
+      <td>0,2589</td>
+      <td>7437</td>
+      <td>1844</td>
+      <td>3121</td>
+    </tr>
+    <tr>
+      <td>V14</td>
+      <td>0,2011</td>
+      <td>0,3603</td>
+      <td>0,2581</td>
+      <td>7107</td>
+      <td>1789</td>
+      <td>3176</td>
+    </tr>
+    <tr>
+      <td>V15</td>
+      <td>0,1864</td>
+      <td>0,4455</td>
+      <td>0,2628</td>
+      <td>9655</td>
+      <td>2212</td>
+      <td>2753</td>
+    </tr>
+    <tr>
+      <td>V16</td>
+      <td>0,2120</td>
+      <td>0,3539</td>
+      <td>0,2651</td>
+      <td>6532</td>
+      <td>1757</td>
+      <td>3208</td>
+    </tr>
+    <tr>
+      <td>V17</td>
+      <td>0,2022</td>
+      <td>0,3136</td>
+      <td>0,2459</td>
+      <td>6143</td>
+      <td>1557</td>
+      <td>3408</td>
+    </tr>
+    <tr>
+      <td>V18</td>
+      <td>0,2403</td>
+      <td>0,3559</td>
+      <td>0,2869</td>
+      <td>5586</td>
+      <td>1767</td>
+      <td>3198</td>
+    </tr>
+    <tr>
+      <td>V19</td>
+      <td>0,2435</td>
+      <td>0,3559</td>
+      <td>0,2892</td>
+      <td>5490</td>
+      <td>1767</td>
+      <td>3198</td>
+    </tr>
+    <tr>
+      <td>V20</td>
+      <td>0,2112</td>
+      <td>0,3662</td>
+      <td>0,2679</td>
+      <td>6791</td>
+      <td>1818</td>
+      <td>3147</td>
+    </tr>
+  </tbody>
+</table></div>
+<img style="max-width:100%" src="../resultados/02_classify_tiago/figuras/12_lancamento.png" alt="Métricas e alertas de V13 a V20">
+<article><h3>V14 · Preservar a árvore</h3>O único elemento alterado é o limiar. A regra estrita sinaliza riscos superiores ao corte. Comparamos também mínimos alternativos, sem mudar o objetivo principal.</article>
+<div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>minimo</th>
+      <th>limiar</th>
+      <th>Precision</th>
+      <th>Recall</th>
+      <th>FP</th>
+      <th>VP</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0,3000</td>
+      <td>0,1656</td>
+      <td>0,2177</td>
+      <td>0,3041</td>
+      <td>21701</td>
+      <td>6039</td>
+    </tr>
+    <tr>
+      <td>0,3500</td>
+      <td>0,1540</td>
+      <td>0,2060</td>
+      <td>0,3564</td>
+      <td>27293</td>
+      <td>7079</td>
+    </tr>
+    <tr>
+      <td>0,3700</td>
+      <td>0,1465</td>
+      <td>0,2027</td>
+      <td>0,3706</td>
+      <td>28955</td>
+      <td>7361</td>
+    </tr>
+    <tr>
+      <td>0,4000</td>
+      <td>0,1314</td>
+      <td>0,1935</td>
+      <td>0,4057</td>
+      <td>33589</td>
+      <td>8057</td>
+    </tr>
+  </tbody>
+</table></div>
+<article><h3>V15 a V17 · Otimizar antes de eliminar</h3>Repetimos a escolha do limiar em cada configuração para não eliminar árvores que parecem fracas a 0,50. A V17 compara folhas de 100, 300 e 1 000 clientes. Aceitamos uma perda de até 0,3 pontos de precision em troca de menor dispersão entre folds.</article>
+<article><h3>V18 e V19 · Média de riscos</h3>Usamos os mesmos sorteios de clientes nas duas versões. Apenas a floresta sorteia também atributos por nó. Comparamos cinco e dez árvores em cada família.</article>
+<article><h3>V20 · Especialização</h3>Treinamos separadamente por historial e exigimos recall mínimo de 35% nos dois grupos em validação. Nas outras versões a restrição é global. Entre os 8 804 clientes sem historial externo, a V18 identificou 369 dos 891 casos (recall de 41,41%) e gerou 1076 falsos alertas. A V13 tinha identificado 424 casos com 1 586 falsos alertas.</article>
+<h3>Onde surgem os falsos alertas?</h3><p>Na validação da V13, 10657 dos 31344 falsos alertas (34,00%) ocorreram entre 14% e 17% de risco, incluindo 17%. Estes intervalos também continham 1883 casos reais. Elevar o limiar elimina alertas dos dois tipos.</p>
+<img style="width:100%;max-width:680px" src="../resultados/02_classify_tiago/figuras/11_alertas.png" alt="Alertas por intervalo de risco">
+<p>Médias na validação da V13, excluindo valores ausentes. As diferenças são descritivas.</p><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Atributo</th>
+      <th>FP</th>
+      <th>VP</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>IDADE_ANOS</td>
+      <td>39,8979</td>
+      <td>38,4865</td>
+    </tr>
+    <tr>
+      <td>AMT_INCOME_TOTAL</td>
+      <td>157788,6326</td>
+      <td>171231,3564</td>
+    </tr>
+    <tr>
+      <td>EXT_SOURCE_2</td>
+      <td>0,3238</td>
+      <td>0,2789</td>
+    </tr>
+    <tr>
+      <td>EXT_SOURCE_3</td>
+      <td>0,3099</td>
+      <td>0,2598</td>
+    </tr>
+    <tr>
+      <td>PCT_PRESTACOES_ATRASO</td>
+      <td>11,0108</td>
+      <td>12,2523</td>
+    </tr>
+    <tr>
+      <td>N_PEDIDOS_RECUSADOS</td>
+      <td>1,2958</td>
+      <td>1,6081</td>
+    </tr>
+    <tr>
+      <td>UTIL_MEDIA_CARTAO</td>
+      <td>0,4846</td>
+      <td>0,5733</td>
+    </tr>
+    <tr>
+      <td>TEM_HISTORIAL</td>
+      <td>0,7870</td>
+      <td>0,7957</td>
+    </tr>
+  </tbody>
+</table></div>
+<p><a href="../resultados/02_classify_tiago/comparacao_v1_v20.csv">Todas as versões por grupo</a> · <a href="../resultados/02_classify_tiago/validacao_v14_v20.csv">Validação</a> · <a href="old_notebooks/02_classify_tiago_v13.ipynb">V13 arquivada</a></p>
+<p><a href="../resultados/02_classify_tiago/comparacao_v1_v20.csv">Tabela completa das 20 versões</a> · <a href="old_notebooks/02_classify_tiago_v1.ipynb">V1</a> · <a href="old_notebooks/02_classify_tiago_v7.ipynb">V7</a></p></section><footer>IA26_P02_G02 · Classificação · Guia local para estudo e defesa</footer></main>
+<script>
+const tabs=[...document.querySelectorAll('button')], panels=[...document.querySelectorAll('section')];
+function show(i){
+ tabs.forEach((t,j)=>{
+  t.setAttribute('aria-selected',String(i===j)); t.tabIndex=i===j?0:-1;
+  panels[j].hidden=i!==j;
+ });
+}
+tabs.forEach((t,i)=>{
+ t.id='tab'+i; panels[i].id='panel'+i;
+ panels[i].setAttribute('role','tabpanel');panels[i].setAttribute('aria-labelledby',t.id);
+ t.setAttribute('aria-controls',panels[i].id); t.onclick=()=>show(i);
+ t.onkeydown=e=>{
+  const j={ArrowRight:(i+1)%5,ArrowLeft:(i+4)%5,Home:0,End:4}[e.key];
+  if(j!==undefined){e.preventDefault();show(j);tabs[j].focus()}
+ };
+});
+show(0);
+document.querySelector('#csv').onchange=async e=>{
+ const msg=document.querySelector('#status'), row=document.querySelector('#ours');
+ if(!e.target.files.length)return;
+ try{
+ const lines=(await e.target.files[0].text()).trim().split(/\r?\n/);
+ const names=lines[0].split(','), values=lines.find(s=>s.startsWith('ID3 otimizado,')).split(',');
+ const cells=['Accuracy','Precision','Recall','F1','FN','FP'].map((k,i)=>{
+ const raw=values[names.indexOf(k)], n=Number(raw);
+ if(!raw||!Number.isFinite(n)||n<0||(i<4?n>1:!Number.isInteger(n)))throw Error();
+ const td=document.createElement('td');td.textContent=n.toLocaleString('pt-PT',{minimumFractionDigits:i<4?3:0,maximumFractionDigits:3});return td;
+ });
+ row.replaceChildren(row.cells[0],...cells);msg.textContent='Linha atualizada com o CSV selecionado.';
+ }catch{msg.textContent='Não foi possível ler modelos.csv. A tabela manteve os valores anteriores.'}
+};
+</script></html>

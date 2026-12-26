@@ -31,7 +31,7 @@ PCT_PEDIDOS_RECUSADOS,8.4,% dos pedidos anteriores que foram recusados (em falta
 TEM_PEDIDOS_ANTERIORES,8.4,1 se tem pelo menos um pedido anterior na Home Credit,True
 PCT_PRESTACOES_ATRASO_12M,8.5,% de prestações em atraso entre as que venciam nos últimos 12 meses,True
 MAX_DIAS_ATRASO_PREST,8.5,Maior atraso (dias) de sempre numa prestação na Home Credit,True
-PCT_VALOR_EM_FALTA,8.5,% do valor devido em prestações que ficou por pagar,True
+PCT_VALOR_EM_FALTA,8.5,"% do valor devido que ficou por pagar, contado por linha de pagamento (quase igual a PCT_PAGO_MENOS)",True
 RACIO_CONCEDIDO_PEDIDO,8.5,"Valor concedido / valor pedido, média dos pedidos aprovados",True
 ANOS_DESDE_ULTIMA_RECUSA,8.5,Anos desde o último pedido recusado (em falta se nunca foi recusado),True
 N_RECUSAS_12M,8.5,N.º de pedidos recusados nos últimos 12 meses,True

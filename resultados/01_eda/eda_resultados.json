@@ -62,13 +62,13 @@
    "uso": "Historial interno: pedidos aprovados e recusados"
   },
   "bureau_balance.csv": {
-   "linhas": 27299925,
-   "colunas": 3,
+   "linhas": null,
+   "colunas": null,
    "clientes distintos": null,
    "% clientes da tabela principal": null,
    "chave": "SK_ID_BUREAU",
    "granularidade": "1 linha por mês de cada crédito do bureau",
-   "uso": "Não usada (ver acima)"
+   "uso": "Não usada (ver acima) · ficheiro não descarregado"
   },
   "HomeCredit_columns_description.csv": {
    "linhas": 219,

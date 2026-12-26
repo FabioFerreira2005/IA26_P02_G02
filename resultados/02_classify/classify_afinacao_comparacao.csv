@@ -1,0 +1,13 @@
+﻿Modelo,Hiperparâmetros,Usado na secção 8,ROC-AUC validação,Tempo (s)
+Regressão logística,C = 0.001,False,0.7664881330286234,3.7144835999934003
+Regressão logística,C = 0.01,False,0.7676137796811439,3.7791147999232635
+Regressão logística,C = 0.1,True,0.7677296802185046,3.6280786000424996
+Regressão logística,C = 1.0,False,0.7677667688179532,3.9138821999076754
+SVM linear,C = 0.001,False,0.767638681161323,15.821921200025827
+SVM linear,C = 0.01,True,0.7678111675514975,23.096508100046776
+SVM linear,C = 0.1,False,0.7678286270871711,63.60873520001769
+SVM linear,C = 1.0,False,0.7678307503035068,38.725720600108616
+Random Forest,"max_depth = 10, min_samples_leaf = 50",False,0.7559125527702533,15.139562799944542
+Random Forest,"max_depth = 14, min_samples_leaf = 50",True,0.7599834531623553,16.004201299976557
+Random Forest,"max_depth = 20, min_samples_leaf = 50",False,0.7599719642820151,14.834070099983364
+Random Forest,"max_depth = 14, min_samples_leaf = 200",False,0.7548931916200428,11.722818100010045
